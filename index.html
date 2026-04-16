@@ -7,1165 +7,643 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
 <style>
-/* ── TOKENS ── */
-:root {
-  --bg: #F7F6F3;
-  --surface: #FFFFFF;
-  --surface-raised: #FAFAF8;
-  --border: #E8E6E0;
-  --border-strong: #D4D0C8;
-  --text: #1C1B18;
-  --text-2: #4A4740;
-  --text-3: #7A7670;
-  --text-4: #A8A49C;
-  --accent: #1A4FD6;
-  --accent-bg: #EEF3FF;
-  --accent-border: rgba(26,79,214,0.18);
-  --green: #1A6B3C;
-  --green-bg: #EDFAF3;
-  --green-border: rgba(26,107,60,0.18);
-  --amber: #8A4D00;
-  --amber-bg: #FFF6E8;
-  --amber-border: rgba(138,77,0,0.18);
-  --red: #B91C1C;
-  --red-bg: #FEF2F2;
-  --red-border: rgba(185,28,28,0.18);
-  --pearl: #1A3399;
-  --pearl-bg: #EEF1FB;
-  --pearl-border: rgba(26,51,153,0.18);
-  --nav-h: 56px;
-  --r: 12px;
-  --r-sm: 8px;
-  --shadow-sm: 0 1px 4px rgba(0,0,0,0.07);
-  --shadow: 0 2px 12px rgba(0,0,0,0.09);
-  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+:root{
+  --bg:#F7F6F3;--surface:#FFFFFF;--surface2:#FAFAF8;
+  --border:#E8E6E0;--border2:#D4D0C8;
+  --text:#1C1B18;--text2:#4A4740;--text3:#7A7670;--text4:#A8A49C;
+  --accent:#1A4FD6;--accent-bg:#EEF3FF;--accent-bd:rgba(26,79,214,0.18);
+  --green:#1A6B3C;--green-bg:#EDFAF3;--green-bd:rgba(26,107,60,0.18);
+  --amber:#8A4D00;--amber-bg:#FFF6E8;--amber-bd:rgba(138,77,0,0.18);
+  --red:#B91C1C;--red-bg:#FEF2F2;--red-bd:rgba(185,28,28,0.18);
+  --pearl:#1A3399;--pearl-bg:#EEF1FB;--pearl-bd:rgba(26,51,153,0.18);
+  --nav-h:56px;--prog-h:3px;--r:12px;--rsm:8px;
+  --shadow:0 2px 12px rgba(0,0,0,0.09);--shadow-lg:0 8px 32px rgba(0,0,0,0.14);
 }
-
-/* ── RESET ── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding-top:var(--nav-h);min-height:100vh;font-size:15px;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding-top:calc(var(--nav-h) + var(--prog-h));min-height:100vh;font-size:15px;}
 a{color:inherit;text-decoration:none;}
-button{font-family:inherit;cursor:pointer;border:none;background:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;padding:0;}
 
-/* ── NAV ── */
+/* PROGRESS */
+#prog{position:fixed;top:0;left:0;right:0;height:var(--prog-h);background:var(--border);z-index:2000;}
+#prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),#5B8AFF);border-radius:0 2px 2px 0;transition:width 0.08s linear;}
+
+/* NAV */
 #nav{
-  position:fixed;top:0;left:0;right:0;
+  position:fixed;top:var(--prog-h);left:0;right:0;
   height:var(--nav-h);
-  background:rgba(247,246,243,0.96);
+  background:rgba(247,246,243,0.97);
   backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
   border-bottom:1px solid var(--border);
   z-index:1000;
   display:flex;align-items:center;
-  padding:0;
-  gap:0;
+  padding:0 10px;gap:6px;
 }
-.nav-brand{
-  display:flex;align-items:center;gap:10px;
-  padding:0 14px;height:100%;
-  border-right:1px solid var(--border);
-  flex-shrink:0;
-}
-.nav-logo{
-  width:30px;height:30px;
-  background:var(--pearl);border-radius:7px;
-  display:flex;align-items:center;justify-content:center;
-  flex-shrink:0;
-}
-.nav-logo .material-icons-round{color:#fff;font-size:17px;}
+.nav-brand{display:flex;align-items:center;gap:8px;flex-shrink:0;min-width:0;}
+.nav-logo{width:30px;height:30px;background:var(--pearl);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.nav-logo .mi{color:#fff;font-size:16px;}
+.nav-text{min-width:0;display:none;}
 .nav-title{font-size:13px;font-weight:700;color:var(--text);line-height:1.2;white-space:nowrap;}
-.nav-sub{font-size:10px;color:var(--text-3);white-space:nowrap;}
+.nav-sub{font-size:10px;color:var(--text3);white-space:nowrap;}
+.nav-spacer{flex:1;}
+.nav-search-rel{position:relative;}
+.nav-search-ico{position:absolute;left:8px;top:50%;transform:translateY(-50%);color:var(--text4);font-size:16px;pointer-events:none;}
+#srch{width:130px;padding:7px 10px 7px 28px;background:var(--surface);border:1px solid var(--border);border-radius:var(--rsm);font-size:13px;font-family:'DM Sans',sans-serif;color:var(--text);outline:none;transition:all 0.2s;}
+#srch:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg);width:160px;}
+#srch::placeholder{color:var(--text4);}
+#srch-drop{position:absolute;top:calc(100% + 6px);right:0;width:min(300px,88vw);background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow-lg);display:none;max-height:300px;overflow-y:auto;z-index:3000;}
+#srch-drop.show{display:block;}
+.sri{display:flex;align-items:flex-start;gap:9px;padding:10px 13px;border-bottom:1px solid var(--border);cursor:pointer;transition:background 0.1s;}
+.sri:last-child{border-bottom:none;}
+.sri:hover{background:var(--accent-bg);}
+.sri .mi{font-size:15px;color:var(--accent);flex-shrink:0;margin-top:1px;}
+.sri-cat{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;color:var(--accent);}
+.sri-txt{font-size:13px;font-weight:500;color:var(--text);}
+.sri-empty{padding:14px;text-align:center;color:var(--text3);font-size:13px;}
+#hamburger{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:var(--rsm);color:var(--text2);transition:background 0.15s;flex-shrink:0;}
+#hamburger:hover{background:var(--border);}
+#hamburger .mi{font-size:22px;}
 
-/* NAV TABS - scrollable */
-.nav-tabs{
-  display:flex;align-items:center;
-  gap:2px;padding:0 8px;
-  flex:1;overflow-x:auto;
-  -webkit-overflow-scrolling:touch;
-  scrollbar-width:none;height:100%;
-}
-.nav-tabs::-webkit-scrollbar{display:none;}
-.nav-tab{
-  display:flex;align-items:center;gap:5px;
-  padding:5px 10px;border-radius:6px;
-  font-size:12px;font-weight:500;
-  color:var(--text-3);white-space:nowrap;
-  transition:all 0.15s;flex-shrink:0;
-  height:32px;
-}
-.nav-tab:hover{background:var(--border);color:var(--text);}
-.nav-tab.active{background:var(--accent-bg);color:var(--accent);}
-.nav-tab .material-icons-round{font-size:14px;}
+/* DRAWER */
+#overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.38);z-index:1200;}
+#overlay.on{display:block;}
+#drawer{position:fixed;top:0;left:0;bottom:0;width:min(288px,82vw);background:var(--surface);z-index:1300;display:flex;flex-direction:column;transform:translateX(-100%);transition:transform 0.26s cubic-bezier(0.4,0,0.2,1);box-shadow:var(--shadow-lg);}
+#drawer.on{transform:translateX(0);}
+.dh{display:flex;align-items:center;gap:10px;padding:16px 14px 13px;border-bottom:1px solid var(--border);flex-shrink:0;}
+.dh-logo{width:32px;height:32px;background:var(--pearl);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.dh-logo .mi{color:#fff;font-size:17px;}
+.dh-title{font-size:14px;font-weight:700;color:var(--text);}
+.dh-sub{font-size:11px;color:var(--text3);}
+.dh-close{margin-left:auto;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:6px;color:var(--text3);transition:background 0.15s;flex-shrink:0;}
+.dh-close:hover{background:var(--border);}
+.dh-close .mi{font-size:19px;}
+.dn{flex:1;overflow-y:auto;padding:8px;}
+.dn-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--text4);padding:10px 8px 4px;}
+.dl{display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:var(--rsm);font-size:14px;font-weight:500;color:var(--text2);transition:all 0.15s;margin-bottom:2px;cursor:pointer;}
+.dl:hover,.dl.active{background:var(--accent-bg);color:var(--accent);}
+.dl .mi{font-size:18px;flex-shrink:0;}
+.dl-lbl{flex:1;}
+.dl-badge{font-size:10px;font-weight:700;background:var(--accent-bg);color:var(--accent);padding:2px 7px;border-radius:100px;}
+.dl.active .dl-badge{background:rgba(26,79,214,0.15);}
+.dnums{padding:8px 10px;background:var(--surface2);border-radius:var(--rsm);margin:0 0 4px;font-size:13px;color:var(--text2);line-height:1.9;}
+.df{padding:13px 14px;border-top:1px solid var(--border);flex-shrink:0;}
+.df-name{font-size:13px;font-weight:700;color:var(--text);}
+.df-role{font-size:11px;color:var(--text3);}
 
-/* SEARCH */
-.nav-search{
-  position:relative;padding:0 12px;
-  flex-shrink:0;
-  border-left:1px solid var(--border);
-  height:100%;display:flex;align-items:center;
-}
-.search-wrap{position:relative;display:flex;align-items:center;}
-.search-wrap .material-icons-round{
-  position:absolute;left:9px;
-  color:var(--text-4);font-size:16px;
-  pointer-events:none;
-}
-#search-input{
-  width:160px;padding:6px 10px 6px 30px;
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:var(--r-sm);
-  font-size:13px;font-family:'DM Sans',sans-serif;
-  color:var(--text);outline:none;
-  transition:all 0.2s;
-}
-#search-input:focus{
-  border-color:var(--accent);
-  width:200px;
-  box-shadow:0 0 0 3px var(--accent-bg);
-}
-#search-input::placeholder{color:var(--text-4);}
-#search-dropdown{
-  position:absolute;top:calc(100% + 6px);right:0;
-  width:300px;
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:var(--r);
-  box-shadow:var(--shadow-lg);
-  display:none;max-height:340px;overflow-y:auto;
-  z-index:200;
-}
-#search-dropdown.show{display:block;}
-.sr-item{
-  display:flex;align-items:flex-start;gap:10px;
-  padding:10px 14px;border-bottom:1px solid var(--border);
-  cursor:pointer;transition:background 0.1s;
-}
-.sr-item:last-child{border-bottom:none;}
-.sr-item:hover{background:var(--accent-bg);}
-.sr-icon{color:var(--accent);flex-shrink:0;margin-top:1px;}
-.sr-icon .material-icons-round{font-size:16px;}
-.sr-cat{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--accent);}
-.sr-text{font-size:13px;font-weight:500;color:var(--text);}
-.sr-empty{padding:16px;text-align:center;color:var(--text-3);font-size:13px;}
+/* PAGE */
+.page{max-width:680px;margin:0 auto;padding:16px 12px 100px;}
 
-/* ── PAGE ── */
-.page{max-width:680px;margin:0 auto;padding:20px 16px 100px;}
+/* HERO */
+.hero{background:var(--pearl);border-radius:16px;padding:20px 16px 18px;margin-bottom:12px;color:#fff;position:relative;overflow:hidden;}
+.hero::after{content:'';position:absolute;top:-50px;right:-50px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,0.05);pointer-events:none;}
+.hero-tag{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.14);border-radius:100px;padding:4px 11px;font-size:11px;font-weight:600;letter-spacing:0.4px;text-transform:uppercase;margin-bottom:10px;}
+.hero-tag .mi{font-size:12px;}
+.hero h1{font-size:clamp(17px,5vw,22px);font-weight:700;line-height:1.25;margin-bottom:4px;}
+.hero-sub{font-size:12px;opacity:0.7;margin-bottom:14px;line-height:1.5;}
+.hero-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.chip{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.18);border-radius:100px;padding:4px 10px;font-size:11px;font-weight:500;}
+.chip .mi{font-size:11px;}
+.chip-w{background:rgba(255,183,0,0.18);border-color:rgba(255,183,0,0.35);}
 
-/* ── HERO ── */
-.hero{
-  background:var(--pearl);
-  border-radius:16px;padding:24px 20px 20px;
-  margin-bottom:16px;color:#fff;
-  position:relative;overflow:hidden;
-}
-.hero::after{
-  content:'';position:absolute;
-  top:-60px;right:-60px;
-  width:220px;height:220px;border-radius:50%;
-  background:rgba(255,255,255,0.05);
-}
-.hero-tag{
-  display:inline-flex;align-items:center;gap:6px;
-  background:rgba(255,255,255,0.15);
-  border-radius:100px;padding:4px 12px;
-  font-size:11px;font-weight:600;letter-spacing:0.5px;
-  text-transform:uppercase;margin-bottom:12px;
-}
-.hero-tag .material-icons-round{font-size:13px;}
-.hero h1{
-  font-size:clamp(18px,4.5vw,24px);
-  font-weight:700;line-height:1.25;margin-bottom:4px;
-}
-.hero-sub{font-size:13px;opacity:0.72;margin-bottom:16px;}
-.hero-chips{display:flex;flex-wrap:wrap;gap:7px;}
-.hero-chip{
-  display:inline-flex;align-items:center;gap:5px;
-  background:rgba(255,255,255,0.13);
-  border:1px solid rgba(255,255,255,0.2);
-  border-radius:100px;padding:4px 11px;
-  font-size:11px;font-weight:500;
-}
-.hero-chip .material-icons-round{font-size:12px;}
-.hero-chip-warn{background:rgba(255,183,0,0.2);border-color:rgba(255,183,0,0.35);}
+/* STAT GRID */
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px;}
+.sc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:11px 8px;text-align:center;}
+.sn{font-size:17px;font-weight:700;line-height:1;margin-bottom:3px;}
+.sn.g{color:var(--green);}
+.sn.a{color:var(--accent);}
+.sn.am{color:var(--amber);}
+.sl{font-size:10px;color:var(--text3);line-height:1.3;}
 
-/* ── STAT BAR ── */
-.stat-bar{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;margin-bottom:16px;
-}
-.stat-card{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--r);padding:14px 12px;text-align:center;
-}
-.stat-num{
-  font-size:22px;font-weight:700;
-  color:var(--text);line-height:1;margin-bottom:4px;
-}
-.stat-num.green{color:var(--green);}
-.stat-num.accent{color:var(--accent);}
-.stat-num.amber{color:var(--amber);}
-.stat-lbl{font-size:11px;color:var(--text-3);line-height:1.3;}
+/* SECTIONS */
+.sec{margin-bottom:8px;}
+.sa{scroll-margin-top:calc(var(--nav-h) + var(--prog-h) + 10px);}
+.sh{display:flex;align-items:center;gap:9px;padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);cursor:pointer;user-select:none;transition:background 0.15s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+.sh:hover{background:var(--surface2);}
+.sh.open{border-radius:var(--r) var(--r) 0 0;border-bottom-color:transparent;}
+.si{width:32px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.si .mi{font-size:17px;}
+.ico-bl{background:var(--accent-bg);color:var(--accent);}
+.ico-gr{background:var(--green-bg);color:var(--green);}
+.ico-am{background:var(--amber-bg);color:var(--amber);}
+.ico-pe{background:var(--pearl-bg);color:var(--pearl);}
+.st{font-size:14px;font-weight:600;flex:1;color:var(--text);line-height:1.3;}
+.sb{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;padding:3px 8px;border-radius:100px;flex-shrink:0;}
+.bd-bl{background:var(--accent-bg);color:var(--accent);}
+.bd-gr{background:var(--green-bg);color:var(--green);}
+.bd-am{background:var(--amber-bg);color:var(--amber);}
+.bd-pe{background:var(--pearl-bg);color:var(--pearl);}
+.sarr{color:var(--text4);flex-shrink:0;transition:transform 0.22s ease;}
+.sarr .mi{font-size:20px;display:block;}
+.sh.open .sarr{transform:rotate(180deg);}
+.sbody{background:var(--surface);border:1px solid var(--border);border-top:none;border-radius:0 0 var(--r) var(--r);display:none;}
+.sbody.open{display:block;}
+.sinn{padding:15px 15px 20px;}
 
-/* ── SECTION ── */
-.section{margin-bottom:10px;}
-.section-anchor{scroll-margin-top:calc(var(--nav-h) + 12px);}
-
-.s-header{
-  display:flex;align-items:center;gap:10px;
-  padding:13px 16px;
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:var(--r);
-  cursor:pointer;user-select:none;
-  transition:all 0.15s;
-  -webkit-tap-highlight-color:transparent;
-}
-.s-header:hover{background:var(--surface-raised);}
-.s-header.open{
-  border-bottom-left-radius:0;
-  border-bottom-right-radius:0;
-  border-bottom-color:transparent;
-}
-.s-icon{
-  width:32px;height:32px;border-radius:7px;
-  display:flex;align-items:center;justify-content:center;
-  flex-shrink:0;
-}
-.s-icon .material-icons-round{font-size:17px;}
-.ico-blue{background:var(--accent-bg);color:var(--accent);}
-.ico-green{background:var(--green-bg);color:var(--green);}
-.ico-amber{background:var(--amber-bg);color:var(--amber);}
-.ico-pearl{background:var(--pearl-bg);color:var(--pearl);}
-.ico-red{background:var(--red-bg);color:var(--red);}
-
-.s-title{font-size:14px;font-weight:600;flex:1;color:var(--text);}
-.s-badge{
-  font-size:10px;font-weight:600;text-transform:uppercase;
-  letter-spacing:0.5px;padding:3px 8px;border-radius:100px;
-  flex-shrink:0;
-}
-.badge-blue{background:var(--accent-bg);color:var(--accent);}
-.badge-green{background:var(--green-bg);color:var(--green);}
-.badge-amber{background:var(--amber-bg);color:var(--amber);}
-.badge-pearl{background:var(--pearl-bg);color:var(--pearl);}
-
-.s-arrow{
-  color:var(--text-4);flex-shrink:0;
-  transition:transform 0.22s ease;
-}
-.s-arrow .material-icons-round{font-size:18px;display:block;}
-.s-header.open .s-arrow{transform:rotate(180deg);}
-
-.s-body{
-  background:var(--surface);
-  border:1px solid var(--border);border-top:none;
-  border-bottom-left-radius:var(--r);
-  border-bottom-right-radius:var(--r);
-  display:none;
-}
-.s-body.open{display:block;}
-.s-inner{padding:18px 18px 22px;}
-
-/* ── CONTENT ATOMS ── */
-h3{font-size:13px;font-weight:700;color:var(--text);margin:18px 0 8px;text-transform:uppercase;letter-spacing:0.4px;}
+/* CONTENT */
+h3{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--text4);margin:16px 0 8px;}
 h3:first-child{margin-top:0;}
-p{font-size:14px;color:var(--text-2);line-height:1.65;margin-bottom:10px;}
+p{font-size:14px;color:var(--text2);line-height:1.65;margin-bottom:10px;}
 p:last-child{margin-bottom:0;}
 ul,ol{padding-left:18px;}
-li{font-size:14px;color:var(--text-2);margin-bottom:5px;line-height:1.5;}
+li{font-size:14px;color:var(--text2);margin-bottom:5px;line-height:1.5;}
 strong{color:var(--text);font-weight:600;}
 
+/* KV */
+.kv-g{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:14px;}
+.kv{background:var(--surface2);border:1px solid var(--border);border-radius:var(--rsm);padding:9px 11px;}
+.kv-l{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.4px;color:var(--text4);margin-bottom:2px;}
+.kv-v{font-size:13px;font-weight:600;color:var(--text);}
+
 /* ALERTS */
-.alert{
-  border-radius:var(--r-sm);padding:12px 14px;
-  margin-bottom:12px;
-  display:flex;gap:10px;align-items:flex-start;
-}
-.alert:last-child{margin-bottom:0;}
-.alert-icon .material-icons-round{font-size:18px;flex-shrink:0;margin-top:1px;}
-.alert-body{flex:1;}
-.alert-title{font-size:13px;font-weight:600;margin-bottom:2px;}
-.alert-text{font-size:13px;color:var(--text-2);line-height:1.55;}
-.alert-green{background:var(--green-bg);border:1px solid var(--green-border);}
-.alert-green .alert-icon .material-icons-round,.alert-green .alert-title{color:var(--green);}
-.alert-amber{background:var(--amber-bg);border:1px solid var(--amber-border);}
-.alert-amber .alert-icon .material-icons-round,.alert-amber .alert-title{color:var(--amber);}
-.alert-red{background:var(--red-bg);border:1px solid var(--red-border);}
-.alert-red .alert-icon .material-icons-round,.alert-red .alert-title{color:var(--red);}
-.alert-blue{background:var(--accent-bg);border:1px solid var(--accent-border);}
-.alert-blue .alert-icon .material-icons-round,.alert-blue .alert-title{color:var(--accent);}
-.alert-pearl{background:var(--pearl-bg);border:1px solid var(--pearl-border);}
-.alert-pearl .alert-icon .material-icons-round,.alert-pearl .alert-title{color:var(--pearl);}
+.al{border-radius:var(--rsm);padding:10px 12px;margin-bottom:9px;display:flex;gap:8px;align-items:flex-start;}
+.al:last-child{margin-bottom:0;}
+.al-ic .mi{font-size:18px;flex-shrink:0;margin-top:1px;}
+.al-bd{flex:1;min-width:0;}
+.al-tt{font-size:13px;font-weight:600;margin-bottom:2px;}
+.al-tx{font-size:13px;color:var(--text2);line-height:1.55;}
+.al-gr{background:var(--green-bg);border:1px solid var(--green-bd);}
+.al-gr .al-ic .mi,.al-gr .al-tt{color:var(--green);}
+.al-am{background:var(--amber-bg);border:1px solid var(--amber-bd);}
+.al-am .al-ic .mi,.al-am .al-tt{color:var(--amber);}
+.al-re{background:var(--red-bg);border:1px solid var(--red-bd);}
+.al-re .al-ic .mi,.al-re .al-tt{color:var(--red);}
+.al-bl{background:var(--accent-bg);border:1px solid var(--accent-bd);}
+.al-bl .al-ic .mi,.al-bl .al-tt{color:var(--accent);}
+.al-pe{background:var(--pearl-bg);border:1px solid var(--pearl-bd);}
+.al-pe .al-ic .mi,.al-pe .al-tt{color:var(--pearl);}
 
-/* KV GRID */
-.kv-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
-@media(max-width:420px){.kv-grid{grid-template-columns:1fr;}}
-.kv{background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--r-sm);padding:10px 12px;}
-.kv-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-4);margin-bottom:3px;}
-.kv-val{font-size:14px;font-weight:600;color:var(--text);}
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse;font-size:13px;}
+.tbl th{text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;color:var(--text4);padding:6px 7px;border-bottom:2px solid var(--border);}
+.tbl td{padding:9px 7px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.4;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:var(--surface2);}
+.ms .mi{color:var(--green);font-size:18px;}
+.mp .mi{color:var(--amber);font-size:18px;}
 
-/* QA ACCORDION */
-.qa-list{}
-.qa-item{border-bottom:1px solid var(--border);}
-.qa-item:last-child{border-bottom:none;}
-.qa-q{
-  display:flex;align-items:flex-start;gap:10px;
-  padding:14px 0;cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
-  transition:color 0.15s;
-}
-.qa-q:hover .qa-question{color:var(--accent);}
-.qa-q-icon{
-  width:22px;height:22px;border-radius:5px;
-  background:var(--accent-bg);
-  display:flex;align-items:center;justify-content:center;
-  flex-shrink:0;margin-top:1px;
-}
-.qa-q-icon .material-icons-round{font-size:13px;color:var(--accent);}
-.qa-question{font-size:14px;font-weight:600;flex:1;line-height:1.4;color:var(--text);}
-.qa-arr{flex-shrink:0;margin-top:2px;transition:transform 0.2s;}
-.qa-arr .material-icons-round{font-size:18px;color:var(--text-4);}
-.qa-q.open .qa-arr{transform:rotate(180deg);}
-.qa-a{
-  display:none;
-  padding:0 0 16px 32px;
-  font-size:14px;color:var(--text-2);
-  line-height:1.65;
-}
-.qa-a.open{display:block;}
-.qa-a p{font-size:14px;color:var(--text-2);}
-.qa-a .why{
-  font-size:12px;font-weight:600;text-transform:uppercase;
-  letter-spacing:0.4px;color:var(--text-4);margin-top:10px;margin-bottom:4px;
-}
-.qa-a .why-text{font-size:12px;color:var(--text-3);font-style:italic;}
+/* PILLS */
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;}
+.pill{font-size:12px;font-weight:500;padding:4px 10px;border-radius:100px;background:var(--surface2);border:1px solid var(--border);color:var(--text2);}
+.pill-a{background:var(--accent-bg);border-color:var(--accent-bd);color:var(--accent);}
 
-/* MATCH TABLE */
-.match-table{width:100%;border-collapse:collapse;font-size:13px;}
-.match-table th{
-  text-align:left;font-size:10px;font-weight:700;
-  text-transform:uppercase;letter-spacing:0.5px;
-  color:var(--text-4);padding:6px 8px;
-  border-bottom:2px solid var(--border);
-}
-.match-table td{
-  padding:10px 8px;border-bottom:1px solid var(--border);
-  vertical-align:top;line-height:1.45;
-}
-.match-table tr:last-child td{border-bottom:none;}
-.match-table tr:hover td{background:var(--surface-raised);}
-.m-icon .material-icons-round{font-size:18px;}
-.m-strong .material-icons-round{color:var(--green);}
-.m-partial .material-icons-round{color:var(--amber);}
+/* QA */
+.qi{border-bottom:1px solid var(--border);}
+.qi:last-child{border-bottom:none;}
+.qq{display:flex;align-items:flex-start;gap:8px;padding:12px 0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+.qq-ic{width:22px;height:22px;border-radius:5px;background:var(--accent-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.qq-ic .mi{font-size:13px;color:var(--accent);}
+.qq-q{font-size:14px;font-weight:600;flex:1;line-height:1.4;color:var(--text);}
+.qq-arr{flex-shrink:0;margin-top:2px;transition:transform 0.2s;}
+.qq-arr .mi{font-size:18px;color:var(--text4);}
+.qq.open .qq-arr{transform:rotate(180deg);}
+.qa{display:none;padding:0 0 14px 30px;}
+.qa.open{display:block;}
+.qa p,.qa .al-tx{font-size:14px;}
+.wl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;color:var(--text4);margin:8px 0 3px;}
+.wt{font-size:12px;color:var(--text3);font-style:italic;line-height:1.5;}
 
 /* TIMELINE */
-.timeline{padding-left:14px;border-left:2px solid var(--border);margin-top:4px;}
-.tl-item{position:relative;padding:0 0 22px 18px;}
-.tl-item:last-child{padding-bottom:0;}
-.tl-dot{
-  position:absolute;left:-7px;top:4px;
-  width:12px;height:12px;border-radius:50%;
-  background:var(--accent);border:2px solid var(--bg);
-}
-.tl-dot.green{background:var(--green);}
-.tl-phase{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--accent);margin-bottom:3px;}
-.tl-title{font-size:15px;font-weight:700;margin-bottom:5px;}
-.tl-body{font-size:14px;color:var(--text-2);line-height:1.6;}
-.tl-quote{
-  margin-top:10px;padding:10px 12px;
-  background:var(--surface-raised);border-left:3px solid var(--accent);
-  border-radius:0 var(--r-sm) var(--r-sm) 0;
-  font-size:13px;font-style:italic;color:var(--text-2);
-}
+.tl{padding-left:12px;border-left:2px solid var(--border);}
+.tli{position:relative;padding:0 0 20px 18px;}
+.tli:last-child{padding-bottom:0;}
+.tld{position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);}
+.tld.g{background:var(--green);}
+.tlp{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--accent);margin-bottom:3px;}
+.tlt{font-size:15px;font-weight:700;margin-bottom:5px;}
+.tlb{font-size:14px;color:var(--text2);line-height:1.6;}
+.tlq{margin-top:10px;padding:10px 12px;background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 var(--rsm) var(--rsm) 0;font-size:13px;font-style:italic;color:var(--text2);line-height:1.55;}
 
-/* PILL LIST */
-.pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;}
-.pill{
-  font-size:12px;font-weight:500;
-  padding:4px 10px;border-radius:100px;
-  background:var(--surface-raised);border:1px solid var(--border);
-  color:var(--text-2);
-}
-.pill-accent{background:var(--accent-bg);border-color:var(--accent-border);color:var(--accent);}
-.pill-green{background:var(--green-bg);border-color:var(--green-border);color:var(--green);}
-.pill-amber{background:var(--amber-bg);border-color:var(--amber-border);color:var(--amber);}
-
-/* SCRIPT BOX */
-.script{
-  background:var(--surface-raised);
-  border:1px solid var(--border);
-  border-left:3px solid var(--accent);
-  border-radius:0 var(--r-sm) var(--r-sm) 0;
-  padding:12px 14px;margin:10px 0;
-}
-.script-label{
-  font-size:10px;font-weight:700;text-transform:uppercase;
-  letter-spacing:0.5px;color:var(--accent);margin-bottom:6px;
-  display:flex;align-items:center;gap:4px;
-}
-.script-label .material-icons-round{font-size:13px;}
-.script-text{font-size:14px;color:var(--text-2);line-height:1.65;font-style:italic;}
+/* SCRIPT */
+.scr{background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 var(--rsm) var(--rsm) 0;padding:10px 12px;margin:9px 0;}
+.scr-l{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;color:var(--accent);margin-bottom:4px;display:flex;align-items:center;gap:4px;}
+.scr-l .mi{font-size:13px;}
+.scr-t{font-size:14px;color:var(--text2);line-height:1.65;font-style:italic;}
 
 /* DIVIDER */
-.divider{height:1px;background:var(--border);margin:16px 0;}
+.div{height:1px;background:var(--border);margin:13px 0;}
 
-/* NUMBERS FOOTER */
-.numbers-footer{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--r);padding:16px;margin-top:12px;
-}
-.nf-title{
-  font-size:11px;font-weight:700;text-transform:uppercase;
-  letter-spacing:0.5px;color:var(--text-3);margin-bottom:12px;
-  display:flex;align-items:center;gap:6px;
-}
-.nf-title .material-icons-round{font-size:14px;}
-.nf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
-@media(max-width:380px){.nf-grid{grid-template-columns:repeat(2,1fr);}}
-.nf-card{
-  background:var(--surface-raised);border:1px solid var(--border);
-  border-radius:var(--r-sm);padding:10px;text-align:center;
-}
-.nf-num{font-size:18px;font-weight:700;color:var(--text);line-height:1;}
-.nf-lbl{font-size:10px;color:var(--text-3);margin-top:3px;line-height:1.3;}
+/* FOOTER NUMS */
+.nf{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:13px;margin-top:10px;}
+.nf-h{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--text3);margin-bottom:9px;display:flex;align-items:center;gap:5px;}
+.nf-h .mi{font-size:14px;}
+.nf-g{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}
+.nfc{background:var(--surface2);border:1px solid var(--border);border-radius:var(--rsm);padding:10px 8px;text-align:center;}
+.nfn{font-size:17px;font-weight:700;color:var(--text);line-height:1;}
+.nfl{font-size:10px;color:var(--text3);margin-top:3px;line-height:1.3;}
 
-/* RESPONSIVE */
-@media(max-width:600px){
-  .page{padding:14px 12px 100px;}
-  .hero{padding:18px 16px 16px;}
-  .stat-bar{grid-template-columns:repeat(3,1fr);}
-  .nav-search{padding:0 10px;}
-  #search-input{width:120px;}
-  #search-input:focus{width:160px;}
-  #search-dropdown{width:260px;right:-10px;}
+/* RESPONSIVE — Tablet+ */
+@media(min-width:520px){
+  .nav-text{display:block;}
+  #srch{width:150px;}
+  #srch:focus{width:200px;}
+  .page{padding:20px 18px 100px;}
+  .hero{padding:24px 22px 20px;}
+  .hero h1{font-size:clamp(19px,3.5vw,24px);}
+  .sinn{padding:18px 18px 22px;}
+  .sh{padding:13px 16px;}
 }
-@media(max-width:380px){
-  .stat-bar{grid-template-columns:repeat(2,1fr);}
-  .hero h1{font-size:17px;}
+@media(min-width:768px){
+  .page{padding:26px 22px 100px;}
+  .kv-g{grid-template-columns:repeat(4,1fr);}
+  .nf-g{grid-template-columns:repeat(6,1fr);}
+}
+@media(max-width:360px){
+  .sg{grid-template-columns:repeat(2,1fr);}
+  .kv-g{grid-template-columns:1fr;}
+  .sb{display:none;}
+  .nf-g{grid-template-columns:repeat(2,1fr);}
+  .sn{font-size:15px;}
 }
 </style>
 </head>
 <body>
 
-<!-- ══ NAV ══ -->
+<div id="prog"><div id="prog-fill"></div></div>
+
 <nav id="nav">
   <div class="nav-brand">
-    <div class="nav-logo"><span class="material-icons-round">work_outline</span></div>
-    <div>
+    <div class="nav-logo"><span class="material-icons-round mi">work_outline</span></div>
+    <div class="nav-text">
       <div class="nav-title">Pearl · Recruiter Prep</div>
       <div class="nav-sub">Christopher Kenreigh</div>
     </div>
   </div>
-
-  <div class="nav-tabs">
-    <a class="nav-tab" href="#s-company"><span class="material-icons-round">business</span>Company</a>
-    <a class="nav-tab" href="#s-role"><span class="material-icons-round">description</span>Role</a>
-    <a class="nav-tab" href="#s-match"><span class="material-icons-round">verified</span>Match</a>
-    <a class="nav-tab" href="#s-days"><span class="material-icons-round">calendar_month</span>30/90/180</a>
-    <a class="nav-tab" href="#s-myq"><span class="material-icons-round">help_outline</span>My Q's</a>
-    <a class="nav-tab" href="#s-answers"><span class="material-icons-round">forum</span>Answers</a>
+  <div class="nav-spacer"></div>
+  <div class="nav-search-rel">
+    <span class="material-icons-round nav-search-ico">search</span>
+    <input type="text" id="srch" placeholder="Search…" autocomplete="off" spellcheck="false"/>
+    <div id="srch-drop"></div>
   </div>
-
-  <div class="nav-search">
-    <div class="search-wrap">
-      <span class="material-icons-round">search</span>
-      <input type="text" id="search-input" placeholder="Search…" autocomplete="off" spellcheck="false"/>
-    </div>
-    <div id="search-dropdown"></div>
-  </div>
+  <button id="hamburger" onclick="openD()" aria-label="Menu">
+    <span class="material-icons-round mi">menu</span>
+  </button>
 </nav>
 
-<!-- ══ PAGE ══ -->
+<div id="overlay" onclick="closeD()"></div>
+<div id="drawer">
+  <div class="dh">
+    <div class="dh-logo"><span class="material-icons-round mi">work_outline</span></div>
+    <div><div class="dh-title">Interview Prep</div><div class="dh-sub">Pearl · Sr. Director, Product Design</div></div>
+    <button class="dh-close" onclick="closeD()"><span class="material-icons-round mi">close</span></button>
+  </div>
+  <div class="dn">
+    <div class="dn-lbl">Navigate</div>
+    <div class="dl" onclick="goTo('s-company')"><span class="material-icons-round mi">business</span><span class="dl-lbl">Company Deep Dive</span><span class="dl-badge">P1</span></div>
+    <div class="dl" onclick="goTo('s-role')"><span class="material-icons-round mi">description</span><span class="dl-lbl">Role Decode</span><span class="dl-badge">P2</span></div>
+    <div class="dl" onclick="goTo('s-match')"><span class="material-icons-round mi">verified</span><span class="dl-lbl">Resume Match</span><span class="dl-badge">P3</span></div>
+    <div class="dl" onclick="goTo('s-days')"><span class="material-icons-round mi">calendar_month</span><span class="dl-lbl">30 / 90 / 180 Days</span><span class="dl-badge">P3b</span></div>
+    <div class="dl" onclick="goTo('s-myq')"><span class="material-icons-round mi">help_outline</span><span class="dl-lbl">My Questions</span><span class="dl-badge">P5</span></div>
+    <div class="dl" onclick="goTo('s-answers')"><span class="material-icons-round mi">forum</span><span class="dl-lbl">Recruiter Q&amp;A</span><span class="dl-badge">P6</span></div>
+    <div class="dn-lbl" style="margin-top:10px;">Your Numbers</div>
+    <div class="dnums">
+      📉 <strong>43%</strong> checkout abandonment ↓<br/>
+      🤖 <strong>−17%→+2%</strong> op. margin via AI<br/>
+      ⚡ <strong>35%</strong> sprint velocity ↑<br/>
+      🔧 <strong>6→1</strong> tools consolidated<br/>
+      📐 <strong>60–90%</strong> design system adoption<br/>
+      👥 <strong>7</strong> direct reports · 2 senior leads
+    </div>
+  </div>
+  <div class="df">
+    <div class="df-name">Christopher Kenreigh</div>
+    <div class="df-role">Sr. Director, Product Design · Phoenix AZ</div>
+  </div>
+</div>
+
 <div class="page" id="top">
 
-  <!-- HERO -->
   <div class="hero">
-    <div class="hero-tag"><span class="material-icons-round">phone_in_talk</span>Recruiter Call Prep</div>
+    <div class="hero-tag"><span class="material-icons-round mi">phone_in_talk</span>Recruiter Call Prep</div>
     <h1>Pearl / JustAnswer<br/>Senior Director, Product Design</h1>
-    <div class="hero-sub">Interviewer: Matt Allen (Freelance Recruiter) · Remote · Employment via JustAnswer LLC</div>
+    <div class="hero-sub">Interviewer: Matt Allen (Freelance Recruiter) · Remote · Employment via JustAnswer LLC, a Pearl company</div>
     <div class="hero-chips">
-      <div class="hero-chip"><span class="material-icons-round">groups</span>Team of 20+</div>
-      <div class="hero-chip"><span class="material-icons-round">smart_toy</span>AI-Native Mandate</div>
-      <div class="hero-chip"><span class="material-icons-round">public</span>196 Countries</div>
-      <div class="hero-chip hero-chip-warn"><span class="material-icons-round">gavel</span>FTC Case Active</div>
+      <div class="chip"><span class="material-icons-round mi">groups</span>Team 20+</div>
+      <div class="chip"><span class="material-icons-round mi">smart_toy</span>AI-Native</div>
+      <div class="chip"><span class="material-icons-round mi">public</span>196 Countries</div>
+      <div class="chip chip-w"><span class="material-icons-round mi">gavel</span>FTC Active</div>
     </div>
   </div>
 
-  <!-- STAT BAR -->
-  <div class="stat-bar">
-    <div class="stat-card"><div class="stat-num green">43%</div><div class="stat-lbl">Checkout Abandonment ↓</div></div>
-    <div class="stat-card"><div class="stat-num accent">60–90%</div><div class="stat-lbl">Design System Adoption</div></div>
-    <div class="stat-card"><div class="stat-num green">35%</div><div class="stat-lbl">Sprint Velocity ↑</div></div>
-    <div class="stat-card"><div class="stat-num amber">−17%→+2%</div><div class="stat-lbl">Op. Margin via AI</div></div>
-    <div class="stat-card"><div class="stat-num accent">6→1</div><div class="stat-lbl">Tools Consolidated</div></div>
-    <div class="stat-card"><div class="stat-num green">12+</div><div class="stat-lbl">Years Experience</div></div>
+  <div class="sg">
+    <div class="sc"><div class="sn g">43%</div><div class="sl">Checkout Abandon ↓</div></div>
+    <div class="sc"><div class="sn a">60–90%</div><div class="sl">System Adoption</div></div>
+    <div class="sc"><div class="sn g">35%</div><div class="sl">Velocity ↑</div></div>
+    <div class="sc"><div class="sn am">−17→+2%</div><div class="sl">Op. Margin via AI</div></div>
+    <div class="sc"><div class="sn a">6→1</div><div class="sl">Tools Consolidated</div></div>
+    <div class="sc"><div class="sn g">12+</div><div class="sl">Years Experience</div></div>
   </div>
 
-  <!-- ══ SECTION 1: COMPANY ══ -->
-  <div class="section">
-    <div class="s-header" onclick="toggleSection(this)" id="s-company">
-      <div class="s-icon ico-pearl"><span class="material-icons-round">business</span></div>
-      <div class="s-title">Prompt 1 — Company Deep Dive</div>
-      <div class="s-badge badge-pearl">Research</div>
-      <div class="s-arrow"><span class="material-icons-round">expand_more</span></div>
+  <!-- S1 COMPANY -->
+  <div class="sec">
+    <div class="sh sa" onclick="toggleS(this)" id="s-company">
+      <div class="si ico-pe"><span class="material-icons-round mi">business</span></div>
+      <div class="st">Prompt 1 — Company Deep Dive</div>
+      <div class="sb bd-pe">Research</div>
+      <div class="sarr"><span class="material-icons-round mi">expand_more</span></div>
     </div>
-    <div class="s-body">
-      <div class="s-inner">
-
-        <div class="kv-grid">
-          <div class="kv"><div class="kv-label">Legal Entity</div><div class="kv-val">JustAnswer LLC (Pearl parent)</div></div>
-          <div class="kv"><div class="kv-label">Founded</div><div class="kv-val">2003 · Andy Kurtzig, SF</div></div>
-          <div class="kv"><div class="kv-label">Employees</div><div class="kv-val">1,001–5,000 (Crunchbase)</div></div>
-          <div class="kv"><div class="kv-label">Revenue</div><div class="kv-val">$50M+ (private, profitable)</div></div>
-          <div class="kv"><div class="kv-label">Funding</div><div class="kv-val">$50.7M · Last round 2012</div></div>
-          <div class="kv"><div class="kv-label">Traffic</div><div class="kv-val">#1 Fastest Growing · Similarweb 2025</div></div>
-          <div class="kv"><div class="kv-label">Reach</div><div class="kv-val">196 countries · 30M+ conversations</div></div>
-          <div class="kv"><div class="kv-label">Experts</div><div class="kv-val">12,000+ across 150 categories</div></div>
-        </div>
-
-        <h3>What Pearl Actually Is</h3>
-        <p>Pearl is the holding company umbrella. JustAnswer LLC is who employs you. Core product: on-demand platform connecting consumers with licensed professionals — doctors, lawyers, vets, mechanics — in real time, 24/7. Their stated mission: <strong>"Democratizing Professional Services — fusing human wisdom with AI precision."</strong></p>
-        <p>The company has been <strong>private and profitable since 2012</strong>. No VC pressure. Data-first culture. Lean operating model. This is not a startup burning runway — it's a 22-year-old company acting like a startup.</p>
-
-        <h3>AI Strategy — What They've Actually Built</h3>
-        <ul>
-          <li><strong>Pearl AI chatbot</strong> — built in a 2014 hackathon. First AI triage + expert matching.</li>
-          <li><strong>Pearl AI Answer Review (2024)</strong> — LLM generates response; live expert assigns a Trust Score 1–5.</li>
-          <li><strong>11 Custom GPTs (2024)</strong> — Across categories in OpenAI's store.</li>
-          <li><strong>Prompt Studio</strong> — Internal proprietary AI tool listed as an employee perk.</li>
-        </ul>
-
-        <h3>Their 5 Core Values (Direct Source: Pearl Careers Page)</h3>
-        <ul>
-          <li><strong>Data-driven</strong> — Data decides, not egos</li>
-          <li><strong>Humble</strong> — Strong opinions, lightly held</li>
-          <li><strong>Courageous</strong> — Bias to action; run toward hard problems</li>
-          <li><strong>Lean</strong> — Do more with less. Build, ship, learn fast</li>
-          <li><strong>Innovative</strong> — Seek novel, elegant solutions</li>
-        </ul>
-        <p><strong>Their hiring filter, verbatim:</strong> "We hire for three simple signals: smart, fun, and get things done."</p>
-
-        <div class="alert alert-red">
-          <div class="alert-icon"><span class="material-icons-round">gavel</span></div>
-          <div class="alert-body">
-            <div class="alert-title">FTC Lawsuit — Active January 2026</div>
-            <div class="alert-text">FTC alleges JustAnswer enrolled users in $28–$125/month subscriptions under a $1–$5 "join fee" without clear consent. Case is pending. JustAnswer disputes all claims. Do NOT bring this up. If Matt raises it, pivot to: "From a design standpoint, trust and transparency in conversion UX is where I've always focused — it's exactly the kind of problem design can solve."</div>
-          </div>
-        </div>
-
-        <h3>Why They're Hiring This Role Now</h3>
-        <ul>
-          <li>AI is restructuring what design means — they need a leader who already lives this</li>
-          <li>Traffic up 26% MoM — design infrastructure must match scale</li>
-          <li>20+ person team needs an org builder, not just an IC leader</li>
-          <li>FTC scrutiny creates internal pressure to improve UX clarity and trust</li>
-        </ul>
-
+    <div class="sbody"><div class="sinn">
+      <div class="kv-g">
+        <div class="kv"><div class="kv-l">Legal Entity</div><div class="kv-v">JustAnswer LLC</div></div>
+        <div class="kv"><div class="kv-l">Founded</div><div class="kv-v">2003 · Andy Kurtzig</div></div>
+        <div class="kv"><div class="kv-l">Employees</div><div class="kv-v">1,001–5,000</div></div>
+        <div class="kv"><div class="kv-l">Revenue</div><div class="kv-v">$50M+ (profitable)</div></div>
+        <div class="kv"><div class="kv-l">Funding</div><div class="kv-v">$50.7M · Last 2012</div></div>
+        <div class="kv"><div class="kv-l">Traffic</div><div class="kv-v">#1 Fastest Growing 2025</div></div>
+        <div class="kv"><div class="kv-l">Reach</div><div class="kv-v">196 countries · 30M+ convos</div></div>
+        <div class="kv"><div class="kv-l">Experts</div><div class="kv-v">12,000+ · 150 categories</div></div>
       </div>
-    </div>
+      <h3>What Pearl Actually Is</h3>
+      <p>Pearl is the holding company umbrella. JustAnswer LLC is who employs you. Core product: on-demand platform connecting consumers with licensed professionals — doctors, lawyers, vets, mechanics — 24/7 across 196 countries. Mission: <strong>"Democratizing Professional Services — fusing human wisdom with AI precision."</strong></p>
+      <p>Private and profitable since 2012. No VC pressure. Data-first, lean, results-driven culture. 22-year-old company acting like a startup.</p>
+      <h3>AI Strategy</h3>
+      <ul>
+        <li><strong>Pearl AI chatbot</strong> — Built 2014 hackathon. First AI triage + expert matching.</li>
+        <li><strong>Pearl AI Answer Review (2024)</strong> — LLM generates response; live expert assigns Trust Score 1–5.</li>
+        <li><strong>11 Custom GPTs (2024)</strong> — Across categories in OpenAI's store.</li>
+        <li><strong>Prompt Studio</strong> — Internal proprietary AI tool. Listed as an employee perk.</li>
+      </ul>
+      <h3>Core Values (Direct: Pearl Careers Page)</h3>
+      <ul>
+        <li><strong>Data-driven</strong> — Data decides, not egos</li>
+        <li><strong>Humble</strong> — Strong opinions, lightly held</li>
+        <li><strong>Courageous</strong> — Bias to action; run toward hard problems</li>
+        <li><strong>Lean</strong> — Do more with less. Build, ship, learn fast</li>
+        <li><strong>Innovative</strong> — Seek novel, elegant solutions</li>
+      </ul>
+      <p><strong>Hiring filter, verbatim:</strong> "We hire for three simple signals: smart, fun, and get things done."</p>
+      <div class="al al-re"><div class="al-ic"><span class="material-icons-round mi">gavel</span></div><div class="al-bd"><div class="al-tt">FTC Lawsuit — Active January 2026</div><div class="al-tx">FTC alleges JustAnswer enrolled users in $28–$125/month subscriptions under a $1–$5 "join fee" without clear consent. Case pending. Do NOT bring it up. If Matt raises it: <em>"From a design standpoint, trust and transparency in conversion UX is where I've always focused — it's exactly the kind of problem great design can solve."</em></div></div></div>
+      <h3>Why They're Hiring This Role Now</h3>
+      <ul>
+        <li>AI is restructuring what design means — they need a leader who already lives this</li>
+        <li>Traffic up 26% MoM — design infrastructure must match scale</li>
+        <li>20+ person team needs an org builder, not just an IC manager</li>
+        <li>FTC scrutiny creates pressure to improve UX clarity and consumer trust</li>
+      </ul>
+    </div></div>
   </div>
 
-  <!-- ══ SECTION 2: ROLE ══ -->
-  <div class="section">
-    <div class="s-header" onclick="toggleSection(this)" id="s-role">
-      <div class="s-icon ico-blue"><span class="material-icons-round">description</span></div>
-      <div class="s-title">Prompt 2 — Role Decode & What Matt Wants to Hear</div>
-      <div class="s-badge badge-blue">JD Analysis</div>
-      <div class="s-arrow"><span class="material-icons-round">expand_more</span></div>
+  <!-- S2 ROLE -->
+  <div class="sec">
+    <div class="sh sa" onclick="toggleS(this)" id="s-role">
+      <div class="si ico-bl"><span class="material-icons-round mi">description</span></div>
+      <div class="st">Prompt 2 — Role Decode & What Matt Wants</div>
+      <div class="sb bd-bl">JD Analysis</div>
+      <div class="sarr"><span class="material-icons-round mi">expand_more</span></div>
     </div>
-    <div class="s-body">
-      <div class="s-inner">
-
-        <div class="alert alert-blue">
-          <div class="alert-icon"><span class="material-icons-round">person_search</span></div>
-          <div class="alert-body">
-            <div class="alert-title">Matt Allen = Freelance Recruiter</div>
-            <div class="alert-text">He's external. He works from a scorecard Pearl gave him. Limited deep design knowledge. He needs to check boxes and move candidates forward — his income depends on it. Speak in outcomes and business language. Be crisp. Don't ramble.</div>
-          </div>
-        </div>
-
-        <div class="alert alert-amber">
-          <div class="alert-icon"><span class="material-icons-round">mic</span></div>
-          <div class="alert-body">
-            <div class="alert-title">AI Scores Your Words</div>
-            <div class="alert-text">The JD includes an AI disclosure — Pearl uses AI to record, transcribe, and rank interview responses. Speak in complete sentences. Use exact JD vocabulary. Avoid filler. An algorithm may be scoring you alongside Matt.</div>
-          </div>
-        </div>
-
-        <h3>What Matt Is Listening For</h3>
-        <ul>
-          <li><strong>You've led teams</strong> — Confirm you can own a 20+ person org. Say it early and confidently.</li>
-          <li><strong>You understand AI in design</strong> — Actual shipped work, not tools. Your agentic persona platform is the answer.</li>
-          <li><strong>You're a systems thinker</strong> — "I build the systems that make great design repeatable" is the sentence he wants.</li>
-          <li><strong>You drive business outcomes</strong> — Metrics, not activities. 43%, −17%→+2%, 60%, 35%.</li>
-          <li><strong>You fit their culture</strong> — Data-driven, humble, courageous, lean, innovative. Mirror that energy.</li>
-        </ul>
-
-        <h3>The 4 Archetypes — You Are All Four</h3>
-        <div class="alert alert-green">
-          <div class="alert-icon"><span class="material-icons-round">palette</span></div>
-          <div class="alert-body"><div class="alert-title">Creative Director</div><div class="alert-text">"Taste leadership... clarity, coherence, usability" → Your 43% abandonment reduction via design judgment.</div></div>
-        </div>
-        <div class="alert alert-green">
-          <div class="alert-icon"><span class="material-icons-round">build</span></div>
-          <div class="alert-body"><div class="alert-title">Systems Builder</div><div class="alert-text">"Design systems, not just screens" → 6→1 consolidation, 60–90% org reuse, token-based system across 3 platforms.</div></div>
-        </div>
-        <div class="alert alert-green">
-          <div class="alert-icon"><span class="material-icons-round">smart_toy</span></div>
-          <div class="alert-body"><div class="alert-title">AI-Native Practitioner</div><div class="alert-text">"Translate emerging capabilities into practical workflows" → Agentic persona platform, −17%→+2% margin in 4 months.</div></div>
-        </div>
-        <div class="alert alert-green">
-          <div class="alert-icon"><span class="material-icons-round">biotech</span></div>
-          <div class="alert-body"><div class="alert-title">Research-Driven Leader</div><div class="alert-text">"Great design begins with understanding people" → Power BI behavioral loops, 10+ discovery workshops, continuous A/B testing.</div></div>
-        </div>
-
-        <h3>JD Vocabulary — Say These Words</h3>
-        <div class="pills">
-          <span class="pill pill-accent">AI-native practice</span>
-          <span class="pill pill-accent">design velocity</span>
-          <span class="pill pill-accent">org multiplier</span>
-          <span class="pill pill-accent">taste and trust</span>
-          <span class="pill pill-accent">continuous insight loops</span>
-          <span class="pill pill-accent">experience strategy upstream</span>
-          <span class="pill pill-accent">prompt patterns</span>
-          <span class="pill pill-accent">design maturity</span>
-          <span class="pill pill-accent">repeatable workflows</span>
-          <span class="pill pill-accent">governance standards</span>
-        </div>
-
-        <div class="alert alert-pearl">
-          <div class="alert-icon"><span class="material-icons-round">lightbulb</span></div>
-          <div class="alert-body">
-            <div class="alert-title">The One Thing That Will Make Matt Write You Down</div>
-            <div class="alert-text">The JD says design system = "components + patterns + <strong>prompts</strong>." Almost no candidate will catch the word prompts. If you say "I noticed the JD specifically calls out prompts as part of the design system — that's exactly where I believe design systems are heading" — he will remember you.</div>
-          </div>
-        </div>
-
+    <div class="sbody"><div class="sinn">
+      <div class="al al-bl"><div class="al-ic"><span class="material-icons-round mi">person_search</span></div><div class="al-bd"><div class="al-tt">Matt Allen = Freelance Recruiter</div><div class="al-tx">External. Works from a scorecard. Limited design depth. Needs to check boxes and move candidates — his income depends on it. Speak in outcomes and business language. Be crisp. Don't ramble.</div></div></div>
+      <div class="al al-am"><div class="al-ic"><span class="material-icons-round mi">mic</span></div><div class="al-bd"><div class="al-tt">AI Scores Your Words</div><div class="al-tx">Pearl's JD includes an AI disclosure — responses are recorded, transcribed, and ranked algorithmically. Speak in complete sentences. Use exact JD vocabulary. Avoid filler words.</div></div></div>
+      <h3>What Matt Is Listening For</h3>
+      <ul>
+        <li><strong>You've led teams</strong> — Own a 20+ person org. Say it early and confidently.</li>
+        <li><strong>AI in design = shipped work</strong> — Not tools, not plans. Your agentic persona platform.</li>
+        <li><strong>Systems thinker</strong> — "I build the infrastructure that makes great design repeatable."</li>
+        <li><strong>Business outcomes</strong> — Metrics, not activities. 43%, −17%→+2%, 60%, 35%.</li>
+        <li><strong>Culture fit</strong> — Data-driven, humble, courageous, lean, innovative.</li>
+      </ul>
+      <h3>The 4 Archetypes — You Are All Four</h3>
+      <div class="al al-gr"><div class="al-ic"><span class="material-icons-round mi">palette</span></div><div class="al-bd"><div class="al-tt">Creative Director</div><div class="al-tx">"Taste leadership" → 43% abandonment reduction via design judgment on PDPs/PLPs/checkout.</div></div></div>
+      <div class="al al-gr"><div class="al-ic"><span class="material-icons-round mi">build</span></div><div class="al-bd"><div class="al-tt">Systems Builder</div><div class="al-tx">"Design systems not screens" → 6→1 consolidation, 60–90% org reuse, token-based across 3 platforms.</div></div></div>
+      <div class="al al-gr"><div class="al-ic"><span class="material-icons-round mi">smart_toy</span></div><div class="al-bd"><div class="al-tt">AI-Native Practitioner</div><div class="al-tx">"Translate AI into practical workflows" → Agentic persona platform, −17%→+2% margin in 4 months.</div></div></div>
+      <div class="al al-gr"><div class="al-ic"><span class="material-icons-round mi">biotech</span></div><div class="al-bd"><div class="al-tt">Research-Driven Leader</div><div class="al-tx">"Design begins with understanding people" → Power BI behavioral loops, 10+ discovery workshops.</div></div></div>
+      <h3>JD Vocabulary — Say These Words</h3>
+      <div class="pills">
+        <span class="pill pill-a">AI-native practice</span><span class="pill pill-a">design velocity</span><span class="pill pill-a">org multiplier</span><span class="pill pill-a">taste and trust</span><span class="pill pill-a">continuous insight loops</span><span class="pill pill-a">experience strategy upstream</span><span class="pill pill-a">prompt patterns</span><span class="pill pill-a">design maturity</span><span class="pill pill-a">repeatable workflows</span><span class="pill pill-a">governance standards</span>
       </div>
-    </div>
+      <div class="al al-pe"><div class="al-ic"><span class="material-icons-round mi">lightbulb</span></div><div class="al-bd"><div class="al-tt">The One Thing That Makes You Memorable</div><div class="al-tx">The JD says design system = "components + patterns + <strong>prompts</strong>." Almost no candidate catches the word prompts. Say: <em>"I noticed the JD specifically calls out prompts as part of the design system — that's exactly where I believe design systems are heading."</em> He will write that down.</div></div></div>
+    </div></div>
   </div>
 
-  <!-- ══ SECTION 3: MATCH ══ -->
-  <div class="section">
-    <div class="s-header" onclick="toggleSection(this)" id="s-match">
-      <div class="s-icon ico-green"><span class="material-icons-round">verified</span></div>
-      <div class="s-title">Prompt 3 — Resume vs. Role Alignment</div>
-      <div class="s-badge badge-green">Match Analysis</div>
-      <div class="s-arrow"><span class="material-icons-round">expand_more</span></div>
+  <!-- S3 MATCH -->
+  <div class="sec">
+    <div class="sh sa" onclick="toggleS(this)" id="s-match">
+      <div class="si ico-gr"><span class="material-icons-round mi">verified</span></div>
+      <div class="st">Prompt 3 — Resume vs. Role Alignment</div>
+      <div class="sb bd-gr">Match</div>
+      <div class="sarr"><span class="material-icons-round mi">expand_more</span></div>
     </div>
-    <div class="s-body">
-      <div class="s-inner">
-
-        <table class="match-table">
-          <thead><tr><th>JD Requirement</th><th>Your Evidence</th><th></th></tr></thead>
-          <tbody>
-            <tr><td><strong>10+ years leadership</strong></td><td>12+ years. Glynlyon → Siemens → OpenTech → Freeport → Plexus. Unbroken.</td><td class="m-icon m-strong"><span class="material-icons-round">check_circle</span></td></tr>
-            <tr><td><strong>Multidisciplinary team leadership</strong></td><td>7 direct reports at Plexus (UX, content, research, interaction) — 2 seniors leading juniors. 3 international regions.</td><td class="m-icon m-strong"><span class="material-icons-round">check_circle</span></td></tr>
-            <tr><td><strong>Elevate design maturity</strong></td><td>OpenTech: "Elevated organizational design maturity" — verbatim JD language. Budget secured for 3 UX initiatives.</td><td class="m-icon m-strong"><span class="material-icons-round">check_circle</span></td></tr>
-            <tr><td><strong>Design systems at scale</strong></td><td>6→1 consolidation, 60–90% adoption, token-based across 3 platforms. MUI React at Freeport (web/iOS/Android).</td><td class="m-icon m-strong"><span class="material-icons-round">check_circle</span></td></tr>
-            <tr><td><strong>Product + Eng partnership</strong></td><td>C-suite roadmap presentations at Freeport. 5 major releases approved. 10 stakeholder workshops.</td><td class="m-icon m-strong"><span class="material-icons-round">check_circle</span></td></tr>
-            <tr><td><strong>AI integration in design</strong></td><td>LLM-powered persona agent. −17%→+2% margin. 35% velocity increase. AI playbooks embedded org-wide.</td><td class="m-icon m-strong"><span class="material-icons-round">check_circle</span></td></tr>
-            <tr><td><strong>Marketplace / 2-sided platform</strong></td><td>OpenTech: consumer kiosk + operator backend. Plexus: consumer + distributor network. Bridge exists.</td><td class="m-icon m-partial"><span class="material-icons-round">remove_circle_outline</span></td></tr>
-            <tr><td><strong>Consumer-facing AI</strong></td><td>Smart search MVP in progress at Plexus (AI-driven, consumer-facing). Mention as active work — not shipped proof.</td><td class="m-icon m-partial"><span class="material-icons-round">remove_circle_outline</span></td></tr>
-          </tbody>
-        </table>
-        <p style="font-size:12px;color:var(--text-4);margin-top:8px;"><span style="color:var(--green)">●</span> Strong match &nbsp;·&nbsp; <span style="color:var(--amber)">●</span> Partial — bridge with narrative</p>
-
-        <div class="divider"></div>
-
-        <h3>No Disqualifying Gaps</h3>
-        <div class="alert alert-amber">
-          <div class="alert-icon"><span class="material-icons-round">warning_amber</span></div>
-          <div class="alert-body">
-            <div class="alert-title">Gap: Team Size (7 vs. 20+)</div>
-            <div class="alert-text">Bridge: "At Plexus I built the infrastructure — rituals, systems, quality standards — for an org that is actively growing. I now lead 7 with 2 senior leads managing juniors. The org design principles that make 7 excellent are identical to what makes 20 excellent. You just need stronger systems and more intentional culture. I'm ready for that."</div>
-          </div>
-        </div>
-
-        <div class="alert alert-amber">
-          <div class="alert-icon"><span class="material-icons-round">warning_amber</span></div>
-          <div class="alert-body">
-            <div class="alert-title">Gap: Marketplace / 2-Sided Platform</div>
-            <div class="alert-text">Bridge: "At OpenTech I designed for a two-sided platform — consumer-facing kiosk flows AND the operator backend — balancing two completely different mental models in one system. That's the same core challenge Pearl faces with its consumer and expert network."</div>
-          </div>
-        </div>
-
-        <div class="alert alert-green">
-          <div class="alert-icon"><span class="material-icons-round">star</span></div>
-          <div class="alert-body">
-            <div class="alert-title">Your Decisive Differentiator</div>
-            <div class="alert-text">Nobody else in this candidate pool has a P&L outcome tied to AI design work. The −17%→+2% margin story is extraordinary. Lead with it every time AI comes up. It is not a resume bullet — it is a business outcome with your name on it.</div>
-          </div>
-        </div>
-
-        <h3>Portfolio Notes</h3>
-        <div class="alert alert-red">
-          <div class="alert-icon"><span class="material-icons-round">error_outline</span></div>
-          <div class="alert-body">
-            <div class="alert-title">Fix Before the Call — Date Errors on uxapex.com/director</div>
-            <div class="alert-text">Freeport shows end date 10/2026 (should be 10/2023). Consulting shows 10/2026–05/2026 (reversed and wrong). Team size still shows "5-person" — update to 7. Fix these now. If Matt visits the site and sees future dates, it destroys credibility.</div>
-          </div>
-        </div>
-        <p>When sharing your portfolio on the call: say <strong>"uxapex.com/director"</strong> specifically — not just uxapex.com. The IC site positions you as Principal-level, which works against you at this stage.</p>
-
-      </div>
-    </div>
+    <div class="sbody"><div class="sinn">
+      <table class="tbl">
+        <thead><tr><th>JD Requirement</th><th>Your Evidence</th><th></th></tr></thead>
+        <tbody>
+          <tr><td><strong>10+ years</strong></td><td>12+ years. Glynlyon→Siemens→OpenTech→Freeport→Plexus.</td><td class="ms"><span class="material-icons-round mi">check_circle</span></td></tr>
+          <tr><td><strong>Multi team leadership</strong></td><td>7 direct reports at Plexus. 2 senior leads managing juniors. 3 international regions.</td><td class="ms"><span class="material-icons-round mi">check_circle</span></td></tr>
+          <tr><td><strong>Elevate design maturity</strong></td><td>OpenTech: "Elevated organizational design maturity" — verbatim JD language. 3 initiatives secured.</td><td class="ms"><span class="material-icons-round mi">check_circle</span></td></tr>
+          <tr><td><strong>Design systems</strong></td><td>6→1 consolidation, 60–90% adoption, token-based across 3 platforms. MUI React at Freeport.</td><td class="ms"><span class="material-icons-round mi">check_circle</span></td></tr>
+          <tr><td><strong>Product + Eng partnership</strong></td><td>C-suite roadmap presentations at Freeport. 5 major releases approved. 10 workshops.</td><td class="ms"><span class="material-icons-round mi">check_circle</span></td></tr>
+          <tr><td><strong>AI integration</strong></td><td>LLM persona agent. −17%→+2% margin. 35% velocity increase. AI playbooks embedded org-wide.</td><td class="ms"><span class="material-icons-round mi">check_circle</span></td></tr>
+          <tr><td><strong>2-sided platform</strong></td><td>OpenTech: consumer kiosk + operator backend. Plexus: consumer + distributor network.</td><td class="mp"><span class="material-icons-round mi">remove_circle_outline</span></td></tr>
+          <tr><td><strong>Consumer AI</strong></td><td>Smart AI search in progress at Plexus. Mention as active work — not shipped proof.</td><td class="mp"><span class="material-icons-round mi">remove_circle_outline</span></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:11px;color:var(--text4);margin-top:6px;"><span style="color:var(--green)">●</span> Strong &nbsp;·&nbsp; <span style="color:var(--amber)">●</span> Partial — bridge with narrative</p>
+      <div class="div"></div>
+      <h3>Gap Bridges</h3>
+      <div class="al al-am"><div class="al-ic"><span class="material-icons-round mi">warning_amber</span></div><div class="al-bd"><div class="al-tt">Team Size: 7 vs. 20+</div><div class="al-tx">"At Plexus I built the infrastructure for an org that's actively growing — 7 now with 2 senior leads managing juniors. The principles that make 7 excellent are identical to what makes 20 excellent. You just need stronger systems and more intentional culture-building. I'm ready for that scale."</div></div></div>
+      <div class="al al-am"><div class="al-ic"><span class="material-icons-round mi">warning_amber</span></div><div class="al-bd"><div class="al-tt">Marketplace / 2-Sided Platform</div><div class="al-tx">"At OpenTech I designed for a two-sided platform — consumer-facing kiosk flows AND the operator backend — balancing two different mental models in one system. That's the same core challenge Pearl faces with its consumer and expert network."</div></div></div>
+      <div class="al al-gr"><div class="al-ic"><span class="material-icons-round mi">star</span></div><div class="al-bd"><div class="al-tt">Your Decisive Differentiator</div><div class="al-tx">Nobody else in this candidate pool has a P&L outcome tied to AI design work. The −17%→+2% margin story is extraordinary. Lead with it every time AI comes up.</div></div></div>
+      <div class="div"></div>
+      <h3>Portfolio — Fix Before Your Call</h3>
+      <div class="al al-re"><div class="al-ic"><span class="material-icons-round mi">error_outline</span></div><div class="al-bd"><div class="al-tt">Date Errors on uxapex.com/director</div><div class="al-tx">Freeport shows end date 10/2026 (should be 10/2023). Consulting shows reversed dates. Team size shows "5-person" — update to 7. Fix these now. Future dates kill credibility.</div></div></div>
+      <p>Always say <strong>uxapex.com/director</strong> — not just uxapex.com. The IC site positions you as Principal-level.</p>
+    </div></div>
   </div>
 
-  <!-- ══ SECTION 4: 30/90/180 ══ -->
-  <div class="section">
-    <div class="s-header" onclick="toggleSection(this)" id="s-days">
-      <div class="s-icon ico-blue"><span class="material-icons-round">calendar_month</span></div>
-      <div class="s-title">Prompt 3b — 30 / 90 / 180 Day Plan</div>
-      <div class="s-badge badge-blue">Strategic</div>
-      <div class="s-arrow"><span class="material-icons-round">expand_more</span></div>
+  <!-- S4 30/90/180 -->
+  <div class="sec">
+    <div class="sh sa" onclick="toggleS(this)" id="s-days">
+      <div class="si ico-bl"><span class="material-icons-round mi">calendar_month</span></div>
+      <div class="st">Prompt 3b — 30 / 90 / 180 Day Plan</div>
+      <div class="sb bd-bl">Strategic</div>
+      <div class="sarr"><span class="material-icons-round mi">expand_more</span></div>
     </div>
-    <div class="s-body">
-      <div class="s-inner">
-
-        <div class="timeline">
-          <div class="tl-item">
-            <div class="tl-dot"></div>
-            <div class="tl-phase">30 Days · Listen & Map</div>
-            <div class="tl-title">Earn Trust. Understand Reality.</div>
-            <div class="tl-body">1:1 with every designer — no agenda, just listen. Shadow live workflows. Audit the design system: what exists, what's fragmented, what's undocumented. Meet every cross-functional partner in Product, Engineering, Content, ML. Identify the single biggest friction point between Design and Engineering.</div>
-            <div class="tl-quote">"My first 30 days are entirely discovery. Coming in with a pre-set agenda before you understand the system is how you lose the team's trust before you've earned it."</div>
-          </div>
-
-          <div class="tl-item">
-            <div class="tl-dot"></div>
-            <div class="tl-phase">90 Days · Establish Standard, Ship One Win</div>
-            <div class="tl-title">Define the Bar. Prove the Model.</div>
-            <div class="tl-body">Present a design maturity assessment to leadership — honest, data-backed, prioritized. Define where AI accelerates vs. where human judgment stays — publish it as a team operating principle. Begin evolving the design system to include prompt patterns alongside components. Ship one high-visibility experience improvement that sets the new quality bar.</div>
-            <div class="tl-quote">"By 90 days I want one measurable win on the board — something the team shipped together that shows what's possible when the infrastructure starts working."</div>
-          </div>
-
-          <div class="tl-item">
-            <div class="tl-dot green"></div>
-            <div class="tl-phase">180 Days · Transformation Underway</div>
-            <div class="tl-title">System Running. Proof Visible.</div>
-            <div class="tl-body">AI-native workflow adopted from discovery through delivery — not a pilot, a standard. Design system with governance adopted across Product and Engineering. Research + behavioral data as core of decisions. Cross-functional partners citing Design as a strategic driver. Team AI fluency materially increased — playbooks documented and in daily use.</div>
-            <div class="tl-quote">"At 180 days, I want Product and Engineering to feel the difference — and I want the design team to feel like they're doing the best work of their careers."</div>
-          </div>
-        </div>
-
+    <div class="sbody"><div class="sinn">
+      <div class="tl">
+        <div class="tli"><div class="tld"></div><div class="tlp">30 Days · Listen &amp; Map</div><div class="tlt">Earn Trust. Understand Reality.</div><div class="tlb">1:1 with every designer — no agenda, just listen. Shadow live workflows. Audit the design system. Meet Product, Engineering, Content, ML counterparts. Identify the single biggest Design/Engineering friction point.</div><div class="tlq">"My first 30 days are entirely discovery. Coming in with a pre-set agenda before you understand the system is how you lose the team's trust before you've earned it."</div></div>
+        <div class="tli"><div class="tld"></div><div class="tlp">90 Days · Standard + First Win</div><div class="tlt">Define the Bar. Prove the Model.</div><div class="tlb">Present a design maturity assessment — honest, data-backed. Define where AI accelerates vs. where human judgment stays. Begin evolving design system to include prompt patterns. Ship one high-visibility improvement that sets the new quality bar.</div><div class="tlq">"By 90 days I want one measurable win on the board — something the team shipped together that shows what's possible when the infrastructure starts working."</div></div>
+        <div class="tli"><div class="tld g"></div><div class="tlp">180 Days · Transformation Underway</div><div class="tlt">System Running. Proof Visible.</div><div class="tlb">AI-native workflow standard from discovery through delivery. Design system with governance adopted across Product and Engineering. Research + behavioral data at the core of decisions. Cross-functional partners citing Design as strategic driver. Team AI fluency materially increased.</div><div class="tlq">"At 180 days, I want Product and Engineering to feel the difference — and I want the design team to feel like they're doing the best work of their careers."</div></div>
       </div>
-    </div>
+    </div></div>
   </div>
 
-  <!-- ══ SECTION 5: MY QUESTIONS ══ -->
-  <div class="section">
-    <div class="s-header" onclick="toggleSection(this)" id="s-myq">
-      <div class="s-icon ico-amber"><span class="material-icons-round">help_outline</span></div>
-      <div class="s-title">Prompt 5 — Questions to Ask Matt</div>
-      <div class="s-badge badge-amber">Your Questions</div>
-      <div class="s-arrow"><span class="material-icons-round">expand_more</span></div>
+  <!-- S5 MY QUESTIONS -->
+  <div class="sec">
+    <div class="sh sa" onclick="toggleS(this)" id="s-myq">
+      <div class="si ico-am"><span class="material-icons-round mi">help_outline</span></div>
+      <div class="st">Prompt 5 — Questions to Ask Matt</div>
+      <div class="sb bd-am">Your Q's</div>
+      <div class="sarr"><span class="material-icons-round mi">expand_more</span></div>
     </div>
-    <div class="s-body">
-      <div class="s-inner">
-
-        <div class="alert alert-blue">
-          <div class="alert-icon"><span class="material-icons-round">tips_and_updates</span></div>
-          <div class="alert-body">
-            <div class="alert-title">Strategy</div>
-            <div class="alert-text">At Senior Director level your questions signal how you think. Ask questions that position you as a peer evaluating mutual fit — not a candidate hoping to get picked.</div>
-          </div>
-        </div>
-
-        <h3>Team & Culture</h3>
-        <div class="qa-list">
-          <div class="qa-item">
-            <div class="qa-q" onclick="toggleQA(this)">
-              <div class="qa-q-icon"><span class="material-icons-round">group</span></div>
-              <div class="qa-question">How would you describe the relationship between design and Product and Engineering today — where's the collaboration strongest, and where does the friction show up?</div>
-              <div class="qa-arr"><span class="material-icons-round">expand_more</span></div>
-            </div>
-            <div class="qa-a">
-              <div class="why">Why ask this</div>
-              <div class="why-text">Senior Directors inherit dynamics, not blank slates. Reveals whether Design has real authority or is still in execution-support mode.</div>
-            </div>
-          </div>
-          <div class="qa-item">
-            <div class="qa-q" onclick="toggleQA(this)">
-              <div class="qa-q-icon"><span class="material-icons-round">favorite_border</span></div>
-              <div class="qa-question">Pearl's careers page says you hire for smart, fun, and get things done — how does that actually show up day to day on the design team?</div>
-              <div class="qa-arr"><span class="material-icons-round">expand_more</span></div>
-            </div>
-            <div class="qa-a">
-              <div class="why">Why ask this</div>
-              <div class="why-text">Quoting their own language signals you researched them. It invites a candid, human answer from Matt — which tells you more than a polished one.</div>
-            </div>
-          </div>
-        </div>
-
-        <h3>Measuring Performance</h3>
-        <div class="qa-list">
-          <div class="qa-item">
-            <div class="qa-q" onclick="toggleQA(this)">
-              <div class="qa-q-icon"><span class="material-icons-round">bar_chart</span></div>
-              <div class="qa-question">How is design quality measured at Pearl today — is there an existing framework, or would defining that be part of this role's mandate?</div>
-              <div class="qa-arr"><span class="material-icons-round">expand_more</span></div>
-            </div>
-            <div class="qa-a">
-              <div class="why">Why ask this</div>
-              <div class="why-text">If they don't have an answer, that tells you the maturity level you're inheriting. If they do, you know what you're being evaluated against. You need to know either way.</div>
-            </div>
-          </div>
-          <div class="qa-item">
-            <div class="qa-q" onclick="toggleQA(this)">
-              <div class="qa-q-icon"><span class="material-icons-round">flag</span></div>
-              <div class="qa-question">What does success look like at 6 months — before the 12-to-24-month transformation the JD describes is complete?</div>
-              <div class="qa-arr"><span class="material-icons-round">expand_more</span></div>
-            </div>
-            <div class="qa-a">
-              <div class="why">Why ask this</div>
-              <div class="why-text">Shows you read the JD carefully. Reveals whether leadership has realistic expectations about transformation timelines or expects miracles in 90 days.</div>
-            </div>
-          </div>
-        </div>
-
-        <h3>Growth & Promotion</h3>
-        <div class="qa-list">
-          <div class="qa-item">
-            <div class="qa-q" onclick="toggleQA(this)">
-              <div class="qa-q-icon"><span class="material-icons-round">trending_up</span></div>
-              <div class="qa-question">What does the path forward look like from Senior Director — is VP of Design or a broader design leadership scope a realistic trajectory at Pearl?</div>
-              <div class="qa-arr"><span class="material-icons-round">expand_more</span></div>
-            </div>
-            <div class="qa-a">
-              <div class="why">Why ask this</div>
-              <div class="why-text">At this seniority you're expected to ask about the ceiling. It signals ambition and long-term thinking. A recruiter who can't answer will go find out — which keeps you top of mind.</div>
-            </div>
-          </div>
-        </div>
-
-        <h3>Role-Specific · Senior Director Level</h3>
-        <div class="qa-list">
-          <div class="qa-item">
-            <div class="qa-q" onclick="toggleQA(this)">
-              <div class="qa-q-icon"><span class="material-icons-round">account_tree</span></div>
-              <div class="qa-question">The JD describes this role as part creative director, part systems builder, part org multiplier — which of those three does leadership see as most urgent right now?</div>
-              <div class="qa-arr"><span class="material-icons-round">expand_more</span></div>
-            </div>
-            <div class="qa-a">
-              <div class="why">Why ask this</div>
-              <div class="why-text">Shows you parsed the JD at a level most candidates don't. Forces Matt to prioritize — his answer tells you exactly where to lead in the hiring manager conversation.</div>
-            </div>
-          </div>
-          <div class="qa-item">
-            <div class="qa-q" onclick="toggleQA(this)">
-              <div class="qa-q-icon"><span class="material-icons-round">smart_toy</span></div>
-              <div class="qa-question">The JD mentions AI may be used to evaluate interview responses — can you tell me more about how Pearl uses AI in the hiring process itself?</div>
-              <div class="qa-arr"><span class="material-icons-round">expand_more</span></div>
-            </div>
-            <div class="qa-a">
-              <div class="why">Why ask this</div>
-              <div class="why-text">Bold, self-aware, completely on-brand for someone hired to lead AI-native design. Shows you read every line. Matt will not expect this question and will remember you for it.</div>
-            </div>
-          </div>
-        </div>
-
-        <h3>Salary — Your Script</h3>
-        <div class="script">
-          <div class="script-label"><span class="material-icons-round">attach_money</span>Step 1 — Deflect First</div>
-          <div class="script-text">"Before I give you a number, I'd love to understand what range Pearl has budgeted for this role — that helps me make sure we're in the same conversation."</div>
-        </div>
-        <div class="script">
-          <div class="script-label"><span class="material-icons-round">attach_money</span>Step 2 — If He Pushes</div>
-          <div class="script-text">"Based on the scope — Senior Director, 20-plus person team, full org transformation mandate — I'd expect to be in the $140,000 to $160,000 range. But I'm genuinely more interested in the right fit than the top of a range. What's Pearl targeting?"</div>
-        </div>
-
-      </div>
-    </div>
+    <div class="sbody"><div class="sinn">
+      <div class="al al-bl"><div class="al-ic"><span class="material-icons-round mi">tips_and_updates</span></div><div class="al-bd"><div class="al-tt">Strategy</div><div class="al-tx">Your questions signal how you think. Position yourself as a peer evaluating mutual fit — not a candidate hoping to get picked.</div></div></div>
+      <h3>Team &amp; Culture</h3>
+      <div class="qi"><div class="qq" onclick="toggleQ(this)"><div class="qq-ic"><span class="material-icons-round mi">group</span></div><div class="qq-q">How would you describe the relationship between Design and Product/Engineering today — where's the collaboration strongest and where's the friction?</div><div class="qq-arr"><span class="material-icons-round mi">expand_more</span></div></div><div class="qa"><div class="wl">Why ask</div><div class="wt">Senior Directors inherit dynamics, not blank slates. Reveals whether Design has real authority or is still in execution-support mode.</div></div></div>
+      <div class="qi"><div class="qq" onclick="toggleQ(this)"><div class="qq-ic"><span class="material-icons-round mi">favorite_border</span></div><div class="qq-q">Pearl's careers page says you hire for smart, fun, and get things done — how does that show up day to day on the design team?</div><div class="qq-arr"><span class="material-icons-round mi">expand_more</span></div></div><div class="qa"><div class="wl">Why ask</div><div class="wt">Quoting their own language signals research. Invites a candid human answer — which tells you more than a polished one.</div></div></div>
+      <h3>Measuring Performance</h3>
+      <div class="qi"><div class="qq" onclick="toggleQ(this)"><div class="qq-ic"><span class="material-icons-round mi">bar_chart</span></div><div class="qq-q">How is design quality measured at Pearl today — existing framework, or would defining that be part of this role's mandate?</div><div class="qq-arr"><span class="material-icons-round mi">expand_more</span></div></div><div class="qa"><div class="wl">Why ask</div><div class="wt">No answer = tells you the maturity level you're inheriting. An answer = tells you what you're evaluated against. Need to know either way.</div></div></div>
+      <div class="qi"><div class="qq" onclick="toggleQ(this)"><div class="qq-ic"><span class="material-icons-round mi">flag</span></div><div class="qq-q">What does success look like at 6 months — before the 12-to-24-month transformation the JD describes is complete?</div><div class="qq-arr"><span class="material-icons-round mi">expand_more</span></div></div><div class="qa"><div class="wl">Why ask</div><div class="wt">Shows you read the JD carefully. Reveals whether leadership has realistic expectations or expects miracles in 90 days.</div></div></div>
+      <h3>Growth &amp; Promotion</h3>
+      <div class="qi"><div class="qq" onclick="toggleQ(this)"><div class="qq-ic"><span class="material-icons-round mi">trending_up</span></div><div class="qq-q">What does the path forward look like from Senior Director — is VP of Design a realistic trajectory at Pearl?</div><div class="qq-arr"><span class="material-icons-round mi">expand_more</span></div></div><div class="qa"><div class="wl">Why ask</div><div class="wt">At this seniority you're expected to ask about the ceiling. Signals ambition and long-term thinking.</div></div></div>
+      <h3>Senior Director Level</h3>
+      <div class="qi"><div class="qq" onclick="toggleQ(this)"><div class="qq-ic"><span class="material-icons-round mi">account_tree</span></div><div class="qq-q">The JD describes this as part creative director, part systems builder, part org multiplier — which does leadership see as most urgent right now?</div><div class="qq-arr"><span class="material-icons-round mi">expand_more</span></div></div><div class="qa"><div class="wl">Why ask</div><div class="wt">Shows you parsed the JD at a level most candidates don't. His answer tells you exactly where to lead in the hiring manager conversation.</div></div></div>
+      <div class="qi"><div class="qq" onclick="toggleQ(this)"><div class="qq-ic"><span class="material-icons-round mi">smart_toy</span></div><div class="qq-q">The JD mentions AI may be used to evaluate interview responses — can you tell me more about how Pearl uses AI in the hiring process?</div><div class="qq-arr"><span class="material-icons-round mi">expand_more</span></div></div><div class="qa"><div class="wl">Why ask</div><div class="wt">Bold and on-brand for someone hired to lead AI-native design. Matt will not expect this and will absolutely remember you for it.</div></div></div>
+      <h3>Salary Script</h3>
+      <div class="scr"><div class="scr-l"><span class="material-icons-round mi">attach_money</span>Step 1 — Deflect First</div><div class="scr-t">"Before I give you a number, I'd love to understand what range Pearl has budgeted for this role — that helps me make sure we're in the same conversation."</div></div>
+      <div class="scr"><div class="scr-l"><span class="material-icons-round mi">attach_money</span>Step 2 — If He Pushes</div><div class="scr-t">"Based on the scope — Senior Director, 20-plus person team, full org transformation mandate — I'd expect to be in the $140,000 to $160,000 range. But I'm genuinely more interested in the right fit than the top of a range. What's Pearl targeting?"</div></div>
+    </div></div>
   </div>
 
-  <!-- ══ SECTION 6: RECRUITER ANSWERS ══ -->
-  <div class="section">
-    <div class="s-header open" onclick="toggleSection(this)" id="s-answers">
-      <div class="s-icon ico-green"><span class="material-icons-round">forum</span></div>
-      <div class="s-title">Prompt 6 — Recruiter Questions & Your Answers</div>
-      <div class="s-badge badge-green">Answers</div>
-      <div class="s-arrow"><span class="material-icons-round">expand_more</span></div>
+  <!-- S6 ANSWERS -->
+  <div class="sec">
+    <div class="sh open sa" onclick="toggleS(this)" id="s-answers">
+      <div class="si ico-gr"><span class="material-icons-round mi">forum</span></div>
+      <div class="st">Prompt 6 — Recruiter Questions &amp; Answers</div>
+      <div class="sb bd-gr">Answers</div>
+      <div class="sarr"><span class="material-icons-round mi">expand_more</span></div>
     </div>
-    <div class="s-body open">
-      <div class="s-inner">
+    <div class="sbody open"><div class="sinn">
+      <div class="al al-pe"><div class="al-ic"><span class="material-icons-round mi">phone_in_talk</span></div><div class="al-bd"><div class="al-tt">Call Format</div><div class="al-tx">20–30 min. Opener → background → culture/fit → salary → logistics → your questions. Lead with outcomes. 60–90 seconds per answer unless pushed to expand.</div></div></div>
 
-        <div class="alert alert-pearl">
-          <div class="alert-icon"><span class="material-icons-round">phone_in_talk</span></div>
-          <div class="alert-body">
-            <div class="alert-title">Call Format</div>
-            <div class="alert-text">20–30 min. Expect: warm opener → background → culture/fit → salary → logistics → your questions. Lead with outcomes, not process. 60–90 seconds per answer unless pushed to expand.</div>
-          </div>
-        </div>
+      <div class="qi"><div class="qq" onclick="toggleQ(this)"><div class="qq-ic"><span class="material-icons-round mi">record_voice_over</span></div><div class="qq-q">"Tell me about yourself / walk me through your background."</div><div class="qq-arr"><span class="material-icons-round mi">expand_more</span></div></div>
+      <div class="qa"><div class="scr"><div class="scr-l"><span class="material-icons-round mi">mic</span>Your Answer</div><div class="scr-t">"I'm a design executive with 12-plus years leading product experiences across e-commerce, enterprise, and industrial environments. Most recently I'm directing a growing design org at Plexus Worldwide — 7 people now, with 2 senior leads, covering US and 3 international markets. Two things directly relevant to Pearl: First, I architected an agentic AI persona platform on live behavioral data that reversed a minus-17% operating margin to plus-2% within four months — a real AI story with a real P&L outcome. Second, I consolidated 6 fragmented design tools into one AI-augmented platform, lifting team velocity 35% and cutting inefficiency 60%. My philosophy as a design leader: building the infrastructure that makes great design repeatable at scale — not just shipping great individual screens."</div></div></div></div>
 
-        <div class="qa-list">
+      <div class="qi"><div class="qq" onclick="toggleQ(this)"><div class="qq-ic"><span class="material-icons-round mi">favorite</span></div><div class="qq-q">"Why Pearl? What attracts you to this role and company?"</div><div class="qq-arr"><span class="material-icons-round mi">expand_more</span></div></div>
+      <div class="qa"><div class="scr"><div class="scr-l"><span class="material-icons-round mi">mic</span>Your Answer</div><div class="scr-t">"What draws me to Pearl is a combination I rarely find — a mission I genuinely believe in, and a design challenge at the frontier of what our industry is figuring out right now. Democratizing access to professional expertise is meaningful work. The question of how to build an AI-native design practice — where human judgment is irreplaceable versus where AI should accelerate — that's the most interesting organizational design problem in our field. Pearl's Trust Score model is a fascinating answer to the accountability gap in AI-generated content. I want to build the experiences around that — where trust and speed coexist. I've proven I can move business outcomes through design. Pearl is where I want to do that at a larger scale."</div></div></div></div>
 
-          <div class="qa-item">
-            <div class="qa-q" onclick="toggleQA(this)">
-              <div class="qa-q-icon"><span class="material-icons-round">record_voice_over</span></div>
-              <div class="qa-question">"Tell me about yourself / walk me through your background."</div>
-              <div class="qa-arr"><span class="material-icons-round">expand_more</span></div>
-            </div>
-            <div class="qa-a">
-              <div class="script">
-                <div class="script-label"><span class="material-icons-round">mic</span>Your Answer</div>
-                <div class="script-text">"I'm a design executive with 12+ years leading product experiences across e-commerce, enterprise, and industrial environments. Most recently I've been directing a growing design org at Plexus Worldwide — 7 people now, covering US and 3 international markets. Two things that are directly relevant to Pearl: First, I architected an agentic AI persona platform on live behavioral data that reversed a minus-17% operating margin to plus-2% within four months — that's a real AI story with a real P&L outcome. Second, I consolidated 6 fragmented design tools into one AI-augmented platform, which lifted team velocity 35% and cut inefficiency 60%. My philosophy as a design leader is building the infrastructure that makes great design repeatable at scale — not just shipping great individual screens."</div>
-              </div>
-            </div>
-          </div>
+      <div class="qi"><div class="qq" onclick="toggleQ(this)"><div class="qq-ic"><span class="material-icons-round mi">logout</span></div><div class="qq-q">"Why are you leaving your current role?"</div><div class="qq-arr"><span class="material-icons-round mi">expand_more</span></div></div>
+      <div class="qa"><div class="scr"><div class="scr-l"><span class="material-icons-round mi">mic</span>Your Answer</div><div class="scr-t">"I've grown the team, shipped work I'm proud of, and proven that design can move business metrics at Plexus. What I'm ready to do now is operate at the org level — building design as a company-wide capability, not just a team function. Pearl's mandate is exactly that kind of transformation, and I want to be the person who builds it."</div></div><div class="wl">Psychological note</div><div class="wt">Ends on what you'll do for Pearl, not what Pearl gives you. "Proven" pre-empts the Dunning-Kruger read. You have receipts.</div></div></div>
 
-          <div class="qa-item">
-            <div class="qa-q" onclick="toggleQA(this)">
-              <div class="qa-q-icon"><span class="material-icons-round">favorite</span></div>
-              <div class="qa-question">"Why Pearl? What attracts you to this role and company?"</div>
-              <div class="qa-arr"><span class="material-icons-round">expand_more</span></div>
-            </div>
-            <div class="qa-a">
-              <div class="script">
-                <div class="script-label"><span class="material-icons-round">mic</span>Your Answer</div>
-                <div class="script-text">"What draws me to Pearl is a combination I rarely find — a mission I genuinely believe in, and a design challenge that's at the frontier of what our industry is figuring out right now. Democratizing access to professional expertise is meaningful work. And the question of how to build an AI-native design practice — where human judgment is irreplaceable versus where AI should accelerate — that's the most interesting organizational design problem in our field. Pearl's Trust Score model is a fascinating answer to the accountability gap in AI-generated content. I want to be the person who builds the experiences around that — where trust and speed have to coexist. I've proven I can move business outcomes through design. Pearl is the place I want to do that at a larger scale."</div>
-              </div>
-            </div>
-          </div>
+      <div class="qi"><div class="qq" onclick="toggleQ(this)"><div class="qq-ic"><span class="material-icons-round mi">work_history</span></div><div class="qq-q">"What were you doing between Freeport and Plexus?"</div><div class="qq-arr"><span class="material-icons-round mi">expand_more</span></div></div>
+      <div class="qa"><div class="scr"><div class="scr-l"><span class="material-icons-round mi">mic</span>Your Answer</div><div class="scr-t">"That was an intentional period. I did freelance UX and web app consulting — took on a few e-commerce clients — and used the time to deepen my AI-augmented prototyping practice and LLM-assisted research synthesis. It's on my resume. I came out of it with sharper skills and a clearer sense of the org-level design leadership I wanted to step into next. Plexus was that."</div></div></div></div>
 
-          <div class="qa-item">
-            <div class="qa-q" onclick="toggleQA(this)">
-              <div class="qa-q-icon"><span class="material-icons-round">logout</span></div>
-              <div class="qa-question">"Why are you leaving your current role?"</div>
-              <div class="qa-arr"><span class="material-icons-round">expand_more</span></div>
-            </div>
-            <div class="qa-a">
-              <div class="script">
-                <div class="script-label"><span class="material-icons-round">mic</span>Your Answer</div>
-                <div class="script-text">"I've grown the team, shipped work I'm proud of, and proven that design can move business metrics at Plexus. What I'm ready to do now is operate at the org level — building design as a company-wide capability, not just a team function. Pearl's mandate is exactly that kind of transformation, and I want to be the person who builds it."</div>
-              </div>
-              <div class="why">Psychological note</div>
-              <div class="why-text">Ends on what you'll do for Pearl — not what Pearl gives you. "Proven" pre-empts the Dunning-Kruger read. You're not reaching — you have receipts.</div>
-            </div>
-          </div>
+      <div class="qi"><div class="qq" onclick="toggleQ(this)"><div class="qq-ic"><span class="material-icons-round mi">groups</span></div><div class="qq-q">"Tell me about your experience leading design teams."</div><div class="qq-arr"><span class="material-icons-round mi">expand_more</span></div></div>
+      <div class="qa"><div class="scr"><div class="scr-l"><span class="material-icons-round mi">mic</span>Your Answer</div><div class="scr-t">"At Plexus I built and now direct a 7-person org — UX researchers, content designers, interaction designers — with 2 senior leads who manage more junior practitioners. We cover 4 product lines across US and 3 international markets. My philosophy isn't headcount management — it's building infrastructure that makes a team faster and more consistent over time. Consolidated 6 tools into a unified AI-augmented platform, created design system governance that let junior designers move fast without fragmenting the product, and embedded AI playbooks that raised sprint velocity 35%. The team I'd inherit at Pearl is larger, but the principles are identical — stronger systems and more intentional culture-building."</div></div></div></div>
 
-          <div class="qa-item">
-            <div class="qa-q" onclick="toggleQA(this)">
-              <div class="qa-q-icon"><span class="material-icons-round">work_history</span></div>
-              <div class="qa-question">"What were you doing between Freeport and Plexus?" (the gap)</div>
-              <div class="qa-arr"><span class="material-icons-round">expand_more</span></div>
-            </div>
-            <div class="qa-a">
-              <div class="script">
-                <div class="script-label"><span class="material-icons-round">mic</span>Your Answer</div>
-                <div class="script-text">"That was an intentional period. I did freelance UX and web app consulting — took on a few e-commerce clients — and used the time to deepen my AI-augmented prototyping practice and LLM-assisted research synthesis. It's on my resume. I came out of it with sharper skills and a clearer sense of the kind of org-level design leadership I wanted to step into next. Plexus was that."</div>
-              </div>
-            </div>
-          </div>
+      <div class="qi"><div class="qq" onclick="toggleQ(this)"><div class="qq-ic"><span class="material-icons-round mi">smart_toy</span></div><div class="qq-q">"How have you integrated AI into your design practice?"</div><div class="qq-arr"><span class="material-icons-round mi">expand_more</span></div></div>
+      <div class="qa"><div class="scr"><div class="scr-l"><span class="material-icons-round mi">mic</span>Your Answer</div><div class="scr-t">"I have a production story here, not tool experimentation. At Plexus I architected an agentic AI persona platform — ran on live BI data, combining behavioral, demographic, and psychological intelligence to inform design decisions in real time. That reversed a minus-17% operating margin to plus-2% in four months. I also rebuilt our entire workflow around AI augmentation — LLM-assisted research synthesis, AI-accelerated prototyping, automated pattern recognition in behavioral data — and increased sprint delivery 35%. I'm also leading a smart AI search experience in e-commerce right now — our first consumer-facing AI work. What I'm most interested in at Pearl: which parts of design must stay human, and where can AI safely accelerate without sacrificing the trust that makes Pearl's model work."</div></div></div></div>
 
-          <div class="qa-item">
-            <div class="qa-q" onclick="toggleQA(this)">
-              <div class="qa-q-icon"><span class="material-icons-round">groups</span></div>
-              <div class="qa-question">"Tell me about your experience leading design teams."</div>
-              <div class="qa-arr"><span class="material-icons-round">expand_more</span></div>
-            </div>
-            <div class="qa-a">
-              <div class="script">
-                <div class="script-label"><span class="material-icons-round">mic</span>Your Answer</div>
-                <div class="script-text">"At Plexus I built and now direct a 7-person org — UX researchers, content designers, interaction designers — with 2 senior leads who manage the more junior practitioners. We cover 4 product lines across US and 3 international markets. My philosophy isn't headcount management — it's building the infrastructure that makes a team faster and more consistent over time. I consolidated 6 tools into a unified AI-augmented platform, created design system governance that let junior designers move fast without fragmenting the product, and embedded AI playbooks that raised our sprint velocity 35%. The team I'd inherit at Pearl is larger, but the principles are identical — you just need stronger systems and more intentional culture-building."</div>
-              </div>
-            </div>
-          </div>
+      <div class="qi"><div class="qq" onclick="toggleQ(this)"><div class="qq-ic"><span class="material-icons-round mi">dashboard</span></div><div class="qq-q">"What's your experience with design systems?"</div><div class="qq-arr"><span class="material-icons-round mi">expand_more</span></div></div>
+      <div class="qa"><div class="scr"><div class="scr-l"><span class="material-icons-round mi">mic</span>Your Answer</div><div class="scr-t">"Design systems are where I invest most of my strategic energy — because they're the infrastructure that makes quality scalable. At Plexus I consolidated 6 fragmented tools into one platform built on a token-based design system — 60 to 90% org-wide adoption across 3 product platforms. At Freeport I built a scalable MUI React system across web, iOS, and Android. At Siemens I unified design standards across 4 concurrent industrial projects. A design system isn't a component library — it's a cultural artifact. And I noticed the JD specifically calls out prompts as part of the design system alongside components and patterns. That's exactly the direction I believe design systems are heading, and something I'm actively building toward."</div></div></div></div>
 
-          <div class="qa-item">
-            <div class="qa-q" onclick="toggleQA(this)">
-              <div class="qa-q-icon"><span class="material-icons-round">smart_toy</span></div>
-              <div class="qa-question">"How have you integrated AI into your design practice?"</div>
-              <div class="qa-arr"><span class="material-icons-round">expand_more</span></div>
-            </div>
-            <div class="qa-a">
-              <div class="script">
-                <div class="script-label"><span class="material-icons-round">mic</span>Your Answer</div>
-                <div class="script-text">"I have a production story here, not just tool experimentation. At Plexus I architected an agentic AI persona platform — it ran on live BI data, combining behavioral, demographic, and psychological intelligence to inform design decisions in real time. That project reversed a minus-17% operating margin to plus-2% in four months. Beyond that, I rebuilt our entire workflow around AI augmentation — LLM-assisted research synthesis, AI-accelerated prototyping, automated pattern recognition in behavioral data — and increased sprint delivery 35%. I'm also leading a smart AI search experience in e-commerce right now, which is our first consumer-facing AI work. What I'm most interested in at Pearl is the harder question: which parts of the design process must stay human, and where can AI safely accelerate without sacrificing the trust that makes Pearl's model work."</div>
-              </div>
-            </div>
-          </div>
+      <div class="qi"><div class="qq" onclick="toggleQ(this)"><div class="qq-ic"><span class="material-icons-round mi">psychology</span></div><div class="qq-q">"What's your biggest weakness?"</div><div class="qq-arr"><span class="material-icons-round mi">expand_more</span></div></div>
+      <div class="qa"><div class="scr"><div class="scr-l"><span class="material-icons-round mi">mic</span>Your Answer</div><div class="scr-t">"I move fast and have strong conviction about design direction — usually an asset, but in environments where buy-in needs to be built carefully, I've had to consciously invest more time upfront in the listening and alignment phase. I've gotten significantly better at it — when stakeholders feel like they co-created a direction rather than received it, it lands more durably. Still something I actively work on, especially at larger org scale."</div></div></div></div>
 
-          <div class="qa-item">
-            <div class="qa-q" onclick="toggleQA(this)">
-              <div class="qa-q-icon"><span class="material-icons-round">dashboard</span></div>
-              <div class="qa-question">"What's your experience with design systems?"</div>
-              <div class="qa-arr"><span class="material-icons-round">expand_more</span></div>
-            </div>
-            <div class="qa-a">
-              <div class="script">
-                <div class="script-label"><span class="material-icons-round">mic</span>Your Answer</div>
-                <div class="script-text">"Design systems are where I invest most of my strategic energy as a leader — because they're the infrastructure that makes quality scalable. At Plexus I consolidated 6 fragmented tools into a single unified platform built on a token-based design system that achieved 60 to 90% org-wide adoption across 3 product platforms. At Freeport I built a scalable MUI React system across web, iOS, and Android. At Siemens I unified design standards across 4 concurrent industrial projects. My philosophy: a design system isn't a component library — it's a cultural artifact. And I'd add — I noticed the JD specifically calls out prompts as part of the design system, alongside components and patterns. That's exactly the direction I believe design systems are heading, and something I'm actively building toward."</div>
-              </div>
-            </div>
-          </div>
+      <div class="qi"><div class="qq" onclick="toggleQ(this)"><div class="qq-ic"><span class="material-icons-round mi">attach_money</span></div><div class="qq-q">"What are your salary expectations?"</div><div class="qq-arr"><span class="material-icons-round mi">expand_more</span></div></div>
+      <div class="qa">
+        <div class="scr"><div class="scr-l"><span class="material-icons-round mi">mic</span>Step 1 — Deflect</div><div class="scr-t">"Before I give you a number, I'd love to understand what range Pearl has budgeted for this role — that helps me make sure we're in the same conversation."</div></div>
+        <div class="scr"><div class="scr-l"><span class="material-icons-round mi">mic</span>Step 2 — If He Pushes</div><div class="scr-t">"Based on the scope — Senior Director, 20-plus person team, full org transformation mandate — I'd expect to be in the $140,000 to $160,000 range. But I'm genuinely more interested in the right fit than the top of a range. What's Pearl targeting?"</div></div>
+      </div></div>
 
-          <div class="qa-item">
-            <div class="qa-q" onclick="toggleQA(this)">
-              <div class="qa-q-icon"><span class="material-icons-round">psychology</span></div>
-              <div class="qa-question">"What's your biggest weakness?"</div>
-              <div class="qa-arr"><span class="material-icons-round">expand_more</span></div>
-            </div>
-            <div class="qa-a">
-              <div class="script">
-                <div class="script-label"><span class="material-icons-round">mic</span>Your Answer</div>
-                <div class="script-text">"I move fast and have strong conviction about design direction — which is usually an asset, but in environments where organizational buy-in needs to be built more carefully, I've had to consciously invest more time upfront in the listening and alignment phase. I've gotten significantly better at it — when stakeholders feel like they co-created a direction rather than received it, it lands more durably. Still something I actively work on, especially at larger org scale."</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="qa-item">
-            <div class="qa-q" onclick="toggleQA(this)">
-              <div class="qa-q-icon"><span class="material-icons-round">attach_money</span></div>
-              <div class="qa-question">"What are your salary expectations?"</div>
-              <div class="qa-arr"><span class="material-icons-round">expand_more</span></div>
-            </div>
-            <div class="qa-a">
-              <div class="script">
-                <div class="script-label"><span class="material-icons-round">mic</span>Step 1 — Deflect</div>
-                <div class="script-text">"Before I give you a number, I'd love to understand what range Pearl has budgeted for this role — that helps me make sure we're in the same conversation."</div>
-              </div>
-              <div class="script">
-                <div class="script-label"><span class="material-icons-round">mic</span>Step 2 — If He Pushes</div>
-                <div class="script-text">"Based on the scope — Senior Director, 20-plus person team, full org transformation mandate — I'd expect to be in the $140,000 to $160,000 range. But I'm genuinely more interested in the right fit than the top of a range. What's Pearl targeting?"</div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
+    </div></div>
   </div>
 
   <!-- NUMBERS FOOTER -->
-  <div class="numbers-footer">
-    <div class="nf-title"><span class="material-icons-round">pin</span>Your Numbers — Say These with Confidence</div>
-    <div class="nf-grid">
-      <div class="nf-card"><div class="nf-num">43%</div><div class="nf-lbl">Checkout Abandonment ↓</div></div>
-      <div class="nf-card"><div class="nf-num">60–90%</div><div class="nf-lbl">Design System Adoption</div></div>
-      <div class="nf-card"><div class="nf-num">35%</div><div class="nf-lbl">Sprint Velocity ↑</div></div>
-      <div class="nf-card"><div class="nf-num">−17→+2%</div><div class="nf-lbl">Op. Margin via AI</div></div>
-      <div class="nf-card"><div class="nf-num">6→1</div><div class="nf-lbl">Tools Consolidated</div></div>
-      <div class="nf-card"><div class="nf-num">30%</div><div class="nf-lbl">Worker Efficiency ↑ (Freeport)</div></div>
+  <div class="nf">
+    <div class="nf-h"><span class="material-icons-round mi">pin</span>Your Numbers — Say These with Confidence</div>
+    <div class="nf-g">
+      <div class="nfc"><div class="nfn">43%</div><div class="nfl">Checkout Abandon ↓</div></div>
+      <div class="nfc"><div class="nfn">60–90%</div><div class="nfl">System Adoption</div></div>
+      <div class="nfc"><div class="nfn">35%</div><div class="nfl">Velocity ↑</div></div>
+      <div class="nfc"><div class="nfn">−17→+2%</div><div class="nfl">Op. Margin via AI</div></div>
+      <div class="nfc"><div class="nfn">6→1</div><div class="nfl">Tools Consolidated</div></div>
+      <div class="nfc"><div class="nfn">30%</div><div class="nfl">Worker Efficiency ↑</div></div>
     </div>
   </div>
 
-</div><!-- end page -->
+</div>
 
 <script>
-// Section toggle
-function toggleSection(header){
-  const isOpen = header.classList.contains('open');
-  header.classList.toggle('open',!isOpen);
-  const body = header.nextElementSibling;
-  body.classList.toggle('open',!isOpen);
+// PROGRESS BAR
+function upProg(){
+  const s=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('prog-fill').style.width=(h>0?(s/h*100):0)+'%';
 }
+window.addEventListener('scroll',upProg,{passive:true});
+upProg();
 
-// QA toggle
-function toggleQA(el){
-  const isOpen = el.classList.contains('open');
-  el.classList.toggle('open',!isOpen);
-  el.nextElementSibling.classList.toggle('open',!isOpen);
+// DRAWER
+function openD(){document.getElementById('drawer').classList.add('on');document.getElementById('overlay').classList.add('on');document.body.style.overflow='hidden';}
+function closeD(){document.getElementById('drawer').classList.remove('on');document.getElementById('overlay').classList.remove('on');document.body.style.overflow='';}
+function goTo(id){
+  closeD();
+  const el=document.getElementById(id);
+  if(!el)return;
+  const body=el.nextElementSibling;
+  if(body&&!body.classList.contains('open')){el.classList.add('open');body.classList.add('open');}
+  setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),280);
 }
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD();});
 
-// Nav active on scroll
-const anchors = ['s-company','s-role','s-match','s-days','s-myq','s-answers'];
-const navTabs = document.querySelectorAll('.nav-tab');
-function updateNav(){
-  let current = '';
-  anchors.forEach(id => {
-    const el = document.getElementById(id);
-    if(el && window.scrollY >= el.getBoundingClientRect().top + window.scrollY - 80) current = id;
-  });
-  navTabs.forEach(tab => {
-    const href = tab.getAttribute('href').replace('#','');
-    tab.classList.toggle('active', href === current);
-  });
+// SECTION TOGGLE
+function toggleS(h){const o=h.classList.toggle('open');h.nextElementSibling.classList.toggle('open',o);}
+
+// QA TOGGLE
+function toggleQ(el){const o=el.classList.toggle('open');el.nextElementSibling.classList.toggle('open',o);}
+
+// DRAWER ACTIVE LINK
+const sids=['s-company','s-role','s-match','s-days','s-myq','s-answers'];
+const dls=document.querySelectorAll('.dl');
+function upActive(){
+  let cur='';
+  sids.forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=80)cur=id;});
+  dls.forEach(d=>{const href=d.getAttribute('onclick');d.classList.toggle('active',href&&href.includes("'"+cur+"'"));});
 }
-window.addEventListener('scroll', updateNav, {passive:true});
+window.addEventListener('scroll',upActive,{passive:true});
 
-// Search data
-const searchIndex = [
-  {cat:'Company',text:'What Pearl actually is',id:'s-company'},
-  {cat:'Company',text:'FTC Lawsuit — what to say',id:'s-company'},
-  {cat:'Company',text:'AI Strategy — Trust Score, Prompt Studio',id:'s-company'},
-  {cat:'Company',text:'Core Values — Data-driven, Humble, Courageous, Lean, Innovative',id:'s-company'},
-  {cat:'Company',text:'Why they are hiring now',id:'s-company'},
-  {cat:'Company',text:'Employee count, revenue, funding',id:'s-company'},
-  {cat:'Role',text:'Matt Allen — freelance recruiter, what he screens for',id:'s-role'},
-  {cat:'Role',text:'AI scores your interview responses',id:'s-role'},
-  {cat:'Role',text:'4 archetypes — Creative Director, Systems Builder, AI Practitioner, Research Leader',id:'s-role'},
-  {cat:'Role',text:'JD vocabulary — words to mirror back',id:'s-role'},
-  {cat:'Role',text:'Prompts in design system — the one thing that makes you memorable',id:'s-role'},
-  {cat:'Match',text:'Resume vs JD alignment table',id:'s-match'},
-  {cat:'Match',text:'Gap — team size 7 vs 20+',id:'s-match'},
-  {cat:'Match',text:'Gap — marketplace two-sided platform',id:'s-match'},
-  {cat:'Match',text:'Portfolio date errors — fix before call',id:'s-match'},
-  {cat:'Match',text:'Your decisive differentiator — P&L outcome from AI',id:'s-match'},
-  {cat:'30/90/180',text:'30 days — listen and map',id:'s-days'},
-  {cat:'30/90/180',text:'90 days — establish standard, ship one win',id:'s-days'},
-  {cat:'30/90/180',text:'180 days — transformation underway',id:'s-days'},
-  {cat:'My Questions',text:'Team and culture questions',id:'s-myq'},
-  {cat:'My Questions',text:'Measuring performance questions',id:'s-myq'},
-  {cat:'My Questions',text:'Growth and promotion questions',id:'s-myq'},
-  {cat:'My Questions',text:'Salary script — deflect then anchor',id:'s-myq'},
-  {cat:'Answers',text:'Tell me about yourself',id:'s-answers'},
-  {cat:'Answers',text:'Why Pearl — your answer',id:'s-answers'},
-  {cat:'Answers',text:'Why leaving Plexus',id:'s-answers'},
-  {cat:'Answers',text:'The employment gap — freelance consulting',id:'s-answers'},
-  {cat:'Answers',text:'Leading design teams',id:'s-answers'},
-  {cat:'Answers',text:'AI integration in design practice',id:'s-answers'},
-  {cat:'Answers',text:'Design systems experience',id:'s-answers'},
-  {cat:'Answers',text:'Biggest weakness',id:'s-answers'},
-  {cat:'Answers',text:'Salary expectations — script',id:'s-answers'},
+// SEARCH
+const sd=[
+  {c:'Company',t:'What Pearl actually is',id:'s-company'},
+  {c:'Company',t:'FTC Lawsuit — what to say if it comes up',id:'s-company'},
+  {c:'Company',t:'AI strategy — Trust Score, Prompt Studio',id:'s-company'},
+  {c:'Company',t:'Core values — Data-driven Humble Courageous Lean Innovative',id:'s-company'},
+  {c:'Company',t:'Why they are hiring this role now',id:'s-company'},
+  {c:'Role',t:'Matt Allen — freelance recruiter, how he screens',id:'s-role'},
+  {c:'Role',t:'AI scores your interview responses',id:'s-role'},
+  {c:'Role',t:'4 archetypes — Creative Director Systems Builder AI Practitioner Research Leader',id:'s-role'},
+  {c:'Role',t:'JD vocabulary — words to mirror back',id:'s-role'},
+  {c:'Role',t:'Prompts in the design system — the memorable moment',id:'s-role'},
+  {c:'Match',t:'Resume vs JD alignment table',id:'s-match'},
+  {c:'Match',t:'Gap — team size 7 vs 20 plus',id:'s-match'},
+  {c:'Match',t:'Gap — marketplace two-sided platform bridge',id:'s-match'},
+  {c:'Match',t:'Portfolio date errors — fix before call',id:'s-match'},
+  {c:'Match',t:'Your decisive differentiator — P&L outcome from AI',id:'s-match'},
+  {c:'30/90/180',t:'30 days — listen and map',id:'s-days'},
+  {c:'30/90/180',t:'90 days — establish standard ship one win',id:'s-days'},
+  {c:'30/90/180',t:'180 days — transformation underway',id:'s-days'},
+  {c:'My Questions',t:'Team and culture questions',id:'s-myq'},
+  {c:'My Questions',t:'Measuring performance design quality framework',id:'s-myq'},
+  {c:'My Questions',t:'Growth and promotion VP trajectory',id:'s-myq'},
+  {c:'My Questions',t:'Salary script deflect then anchor 140 to 160',id:'s-myq'},
+  {c:'Answers',t:'Tell me about yourself',id:'s-answers'},
+  {c:'Answers',t:'Why Pearl — your scripted answer',id:'s-answers'},
+  {c:'Answers',t:'Why leaving Plexus',id:'s-answers'},
+  {c:'Answers',t:'The employment gap freelance consulting',id:'s-answers'},
+  {c:'Answers',t:'Leading design teams 7 people 2 senior leads',id:'s-answers'},
+  {c:'Answers',t:'AI integration in design production story',id:'s-answers'},
+  {c:'Answers',t:'Design systems prompts included',id:'s-answers'},
+  {c:'Answers',t:'Biggest weakness',id:'s-answers'},
+  {c:'Answers',t:'Salary expectations script',id:'s-answers'},
 ];
-
-const input = document.getElementById('search-input');
-const dropdown = document.getElementById('search-dropdown');
-
-input.addEventListener('input', function(){
-  const q = this.value.toLowerCase().trim();
-  dropdown.innerHTML = '';
-  if(!q){dropdown.classList.remove('show');return;}
-  const results = searchIndex.filter(d =>
-    d.text.toLowerCase().includes(q) || d.cat.toLowerCase().includes(q)
-  ).slice(0,8);
-  if(!results.length){
-    dropdown.innerHTML='<div class="sr-empty">No results found</div>';
-    dropdown.classList.add('show');return;
-  }
-  results.forEach(r => {
-    const div = document.createElement('div');
-    div.className = 'sr-item';
-    div.innerHTML = `<div class="sr-icon"><span class="material-icons-round">arrow_forward</span></div><div><div class="sr-cat">${r.cat}</div><div class="sr-text">${r.text}</div></div>`;
-    div.addEventListener('click', () => {
-      dropdown.classList.remove('show');
-      input.value = '';
-      const target = document.getElementById(r.id);
-      if(!target) return;
-      // open section
-      const header = target.classList.contains('s-header') ? target : target.querySelector('.s-header');
-      const body = target.nextElementSibling || target.querySelector('.s-body');
-      if(header && !header.classList.contains('open')){
-        header.classList.add('open');
-        if(body) body.classList.add('open');
-      }
-      setTimeout(() => target.scrollIntoView({behavior:'smooth',block:'start'}), 50);
-    });
-    dropdown.appendChild(div);
+const inp=document.getElementById('srch');
+const drop=document.getElementById('srch-drop');
+inp.addEventListener('input',function(){
+  const q=this.value.toLowerCase().trim();
+  drop.innerHTML='';
+  if(!q){drop.classList.remove('show');return;}
+  const res=sd.filter(d=>d.t.toLowerCase().includes(q)||d.c.toLowerCase().includes(q)).slice(0,8);
+  if(!res.length){drop.innerHTML='<div class="sri-empty">No results</div>';drop.classList.add('show');return;}
+  res.forEach(r=>{
+    const div=document.createElement('div');
+    div.className='sri';
+    div.innerHTML=`<span class="material-icons-round mi">arrow_forward</span><div><div class="sri-cat">${r.c}</div><div class="sri-txt">${r.t}</div></div>`;
+    div.addEventListener('click',()=>{drop.classList.remove('show');inp.value='';goTo(r.id);});
+    drop.appendChild(div);
   });
-  dropdown.classList.add('show');
+  drop.classList.add('show');
 });
-
-document.addEventListener('click', e => {
-  if(!e.target.closest('.nav-search')) dropdown.classList.remove('show');
-});
-
-input.addEventListener('keydown', e => {
-  if(e.key==='Escape'){dropdown.classList.remove('show');input.blur();}
-});
+document.addEventListener('click',e=>{if(!e.target.closest('.nav-search-rel'))drop.classList.remove('show');});
+inp.addEventListener('keydown',e=>{if(e.key==='Escape'){drop.classList.remove('show');inp.blur();}});
 </script>
 </body>
 </html>
